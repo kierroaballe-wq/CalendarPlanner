@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FDE047">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Calendar Planner">
+  <meta name="format-detection" content="telephone=no">
+  <title>Calendar Planner — Illustrated Desk Calendar &amp; Planner</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect x='7' y='12' width='48' height='45' rx='10' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='3'/%3E%3Cpath d='M7 22C7 16.4772 11.4772 12 17 12H45C50.5228 12 55 16.4772 55 22V26H7V22Z' fill='%23FF6B6B' stroke='%231E1B18' stroke-width='3'/%3E%3Crect x='17' y='6' width='5.5' height='11' rx='2.75' fill='%237DD3FC' stroke='%231E1B18' stroke-width='2.5'/%3E%3Crect x='40.5' y='6' width='5.5' height='11' rx='2.75' fill='%237DD3FC' stroke='%231E1B18' stroke-width='2.5'/%3E%3Cline x1='15' y1='34' x2='25' y2='34' stroke='%231E1B18' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='15' y1='42' x2='22' y2='42' stroke='%231E1B18' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='15' y1='49' x2='26' y2='49' stroke='%231E1B18' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='43' r='11.5' fill='%2386EFAC' stroke='%231E1B18' stroke-width='2.8'/%3E%3Cpath d='M37 43.2L40.4 46.6L47.5 39.2' stroke='%231E1B18' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='14' fill='%23FDE047'/%3E%3Crect x='7' y='12' width='48' height='45' rx='10' fill='%23FFFFFF' stroke='%231E1B18' stroke-width='3'/%3E%3Cpath d='M7 22C7 16.4772 11.4772 12 17 12H45C50.5228 12 55 16.4772 55 22V26H7V22Z' fill='%23FF6B6B' stroke='%231E1B18' stroke-width='3'/%3E%3Crect x='17' y='6' width='5.5' height='11' rx='2.75' fill='%237DD3FC' stroke='%231E1B18' stroke-width='2.5'/%3E%3Crect x='40.5' y='6' width='5.5' height='11' rx='2.75' fill='%237DD3FC' stroke='%231E1B18' stroke-width='2.5'/%3E%3Cline x1='15' y1='34' x2='25' y2='34' stroke='%231E1B18' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='15' y1='42' x2='22' y2='42' stroke='%231E1B18' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='15' y1='49' x2='26' y2='49' stroke='%231E1B18' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='43' r='11.5' fill='%2386EFAC' stroke='%231E1B18' stroke-width='2.8'/%3E%3Cpath d='M37 43.2L40.4 46.6L47.5 39.2' stroke='%231E1B18' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    /* ==========================================================================
+       Offline Reset & Design Tokens
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; border: 0 solid #e5e7eb; -webkit-tap-highlight-color: transparent; }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: "Trebuchet MS", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { margin: 0; line-height: inherit; }
+    h1, h2, h3, h4, h5, h6, p { margin: 0; font-size: inherit; font-weight: inherit; }
+    button, input, select, textarea { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; background-color: transparent; }
+    button { cursor: pointer; text-transform: none; }
+    svg { display: block; vertical-align: middle; }
+
+    /* iOS Edge Fix: Prevent form control overflow in modals */
+    input[type="date"], input[type="time"], input[type="text"], select, textarea {
+      display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+    }
+    input[type="date"], input[type="time"] {
+      -webkit-appearance: none; appearance: none; min-height: 2.5rem;
+    }
+
+    /* Typography */
+    .font-display { font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", "Trebuchet MS", sans-serif; }
+    .font-sans { font-family: "Trebuchet MS", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Layout Utilities */
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-around { justify-content: space-around; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .grid-cols-\[64px_repeat\(7\,minmax\(0\,1fr\)\)\] { grid-template-columns: 64px repeat(7, minmax(0, 1fr)); }
+
+    /* Positioning */
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .inset-0 { inset: 0px; }
+    .top-0 { top: 0px; }
+    .-top-5 { top: -1.25rem; }
+    .-top-2\.5 { top: -0.625rem; }
+    .bottom-5 { bottom: 1.25rem; }
+    .left-0 { left: 0px; }
+    .right-0 { right: 0px; }
+    .left-0\.5 { left: 0.125rem; }
+    .right-0\.5 { right: 0.125rem; }
+    .right-5 { right: 1.25rem; }
+    .left-1\/2 { left: 50%; }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+
+    /* Sizing */
+    .w-full { width: 100%; }
+    .w-\[96vw\] { width: 96vw; }
+    .max-w-\[1640px\] { max-width: 1640px; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-sm { max-width: 24rem; }
+    .min-w-0 { min-width: 0px; }
+    .w-2\.5 { width: 0.625rem; } .h-2\.5 { height: 0.625rem; }
+    .w-3 { width: 0.75rem; } .h-3 { height: 0.75rem; }
+    .w-3\.5 { width: 0.875rem; } .h-3\.5 { height: 0.875rem; }
+    .w-4 { width: 1rem; } .h-4 { height: 1rem; }
+    .w-4\.5 { width: 1.125rem; }
+    .w-5 { width: 1.25rem; } .h-5 { height: 1.25rem; }
+    .w-6 { width: 1.5rem; } .h-6 { height: 1.5rem; }
+    .w-7 { width: 1.75rem; } .h-7 { height: 1.75rem; }
+    .w-8 { width: 2rem; } .h-8 { height: 2rem; }
+    .w-9 { width: 2.25rem; } .h-9 { height: 2.25rem; }
+    .w-12 { width: 3rem; } .h-12 { height: 3rem; }
+    .w-24 { width: 6rem; }
+    .min-h-screen { min-height: 100vh; }
+    .min-h-\[112px\] { min-height: 112px; }
+    .max-h-\[92vh\] { max-height: 92vh; }
+    .max-h-\[280px\] { max-height: 280px; }
+    .max-h-\[340px\] { max-height: 340px; }
+    .max-h-\[380px\] { max-height: 380px; }
+    .max-h-\[410px\] { max-height: 410px; }
+
+    /* Spacing */
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .ml-1 { margin-left: 0.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-auto { margin-top: auto; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .p-1 { padding: 0.25rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+    .py-7 { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+    .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pt-5 { padding-top: 1.25rem; }
+    .pt-6 { padding-top: 1.5rem; }
+    .pt-7 { padding-top: 1.75rem; }
+    .pt-9 { padding-top: 2.25rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-3\.5 { padding-bottom: 0.875rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pb-5 { padding-bottom: 1.25rem; }
+    .pb-12 { padding-bottom: 3rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-7 { gap: 1.75rem; }
+    .gap-8 { gap: 2rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+
+    /* Text Sizes & Weights */
+    .text-\[8px\] { font-size: 8px; }
+    .text-\[9px\] { font-size: 9px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .font-medium { font-weight: 500; }
+    .font-bold { font-weight: 700; }
+    .font-black { font-weight: 900; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .break-words { overflow-wrap: break-word; }
+    .whitespace-pre-line { white-space: pre-line; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .underline { text-decoration-line: underline; }
+    .decoration-2 { text-decoration-thickness: 2px; }
+    .decoration-toon-coral { text-decoration-color: #FF6B6B; }
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .select-none { user-select: none; }
+    .resize-none { resize: none; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+
+    /* Borders & Radius */
+    .rounded-xs { border-radius: 0.125rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; }
+    .border-\[1\.5px\] { border-width: 1.5px; }
+    .border-2 { border-width: 2px; }
+    .border-\[2\.5px\] { border-width: 2.5px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-b-\[2\.5px\] { border-bottom-width: 2.5px; }
+    .border-b-\[3px\] { border-bottom-width: 3px; }
+    .border-r-\[2px\] { border-right-width: 2px; }
+    .border-t-2 { border-top-width: 2px; }
+    .border-t-\[2\.5px\] { border-top-width: 2.5px; }
+    .last\:border-r-0:last-child { border-right-width: 0px; }
+    .border-dashed { border-style: dashed; }
+
+    .divide-x-\[2px\] > :not([hidden]) ~ :not([hidden]) { border-left-width: 2px; }
+    .divide-y-\[2px\] > :not([hidden]) ~ :not([hidden]) { border-top-width: 2px; }
+    .divide-toon-ink > :not([hidden]) ~ :not([hidden]) { border-color: #1E1B18; }
+    .divide-toon-ink\/20 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(30,27,24,0.2); }
+
+    .border-toon-ink { border-color: #1E1B18; }
+    .border-toon-ink\/20 { border-color: rgba(30,27,24,0.2); }
+    .border-toon-ink\/25 { border-color: rgba(30,27,24,0.25); }
+    .border-toon-ink\/40 { border-color: rgba(30,27,24,0.4); }
+
+    /* Palette */
+    .bg-white { background-color: #FFFFFF; }
+    .bg-toon-bg { background-color: #FFF8E7; }
+    .bg-toon-bg\/70 { background-color: rgba(255,248,231,0.7); }
+    .bg-toon-card { background-color: #FFFFFF; }
+    .bg-toon-cream { background-color: #FEF3C7; }
+    .bg-toon-cream\/40 { background-color: rgba(254,243,199,0.4); }
+    .bg-toon-cream\/60 { background-color: rgba(254,243,199,0.6); }
+    .bg-toon-cream\/70 { background-color: rgba(254,243,199,0.7); }
+    .bg-toon-cream\/80 { background-color: rgba(254,243,199,0.8); }
+    .bg-toon-cream\/90 { background-color: rgba(254,243,199,0.9); }
+    .bg-toon-ink { background-color: #1E1B18; }
+    .bg-toon-ink\/60 { background-color: rgba(30,27,24,0.6); }
+    .bg-toon-coral { background-color: #FF6B6B; }
+    .bg-toon-yellow { background-color: #FDE047; }
+    .bg-toon-yellow\/15 { background-color: rgba(253,224,71,0.15); }
+    .bg-toon-yellow\/25 { background-color: rgba(253,224,71,0.25); }
+    .bg-toon-yellow\/35 { background-color: rgba(253,224,71,0.35); }
+    .bg-toon-yellow\/60 { background-color: rgba(253,224,71,0.6); }
+    .bg-toon-yellow\/75 { background-color: rgba(253,224,71,0.75); }
+    .bg-toon-sky { background-color: #7DD3FC; }
+    .bg-toon-sky\/45 { background-color: rgba(125,211,252,0.45); }
+    .bg-toon-sky\/55 { background-color: rgba(125,211,252,0.55); }
+    .bg-toon-mint { background-color: #86EFAC; }
+    .bg-toon-pink { background-color: #FDA4AF; }
+    .bg-toon-lavender { background-color: #D8B4FE; }
+    .bg-toon-lavender\/55 { background-color: rgba(216,180,254,0.55); }
+    .bg-toon-orange { background-color: #FDBA74; }
+    .bg-toon-teal { background-color: #5EEAD4; }
+    .bg-\[\#FFFBEB\] { background-color: #FFFBEB; }
+    .bg-\[\#FFF1F1\] { background-color: #FFF1F1; }
+    .bg-\[\#EFF9FF\] { background-color: #EFF9FF; }
+    .bg-\[\#EFFDF3\] { background-color: #EFFDF3; }
+    .bg-\[\#FEFCE8\] { background-color: #FEFCE8; }
+    .bg-\[\#F8F0FF\] { background-color: #F8F0FF; }
+    .bg-\[\#FFF5EB\] { background-color: #FFF5EB; }
+    .bg-\[\#FFF0F3\] { background-color: #FFF0F3; }
+    .bg-\[\#EEFFFC\] { background-color: #EEFFFC; }
+    .bg-gradient-to-b.from-slate-200.via-white.to-slate-400 {
+      background-image: linear-gradient(to bottom, #e2e8f0, #ffffff, #94a3b8);
+    }
+
+    .text-white { color: #FFFFFF; }
+    .text-toon-ink { color: #1E1B18; }
+    .text-toon-ink\/75 { color: rgba(30,27,24,0.75); }
+    .text-toon-ink\/80 { color: rgba(30,27,24,0.8); }
+    .text-toon-muted { color: #5C5449; }
+    .text-toon-muted\/80 { color: rgba(92,84,73,0.8); }
+    .text-toon-coral { color: #FF6B6B; }
+    .text-toon-yellow { color: #FDE047; }
+    .text-sky-600 { color: #0284C7; }
+    .text-indigo-600 { color: #4F46E5; }
+    .placeholder-toon-muted\/60::placeholder { color: rgba(92,84,73,0.6); }
+    .accent-toon-coral { accent-color: #FF6B6B; }
+
+    /* Effects, Shadows & Transforms */
+    .opacity-0 { opacity: 0; }
+    .opacity-55 { opacity: 0.55; }
+    .opacity-75 { opacity: 0.75; }
+    .opacity-80 { opacity: 0.8; }
+    .opacity-85 { opacity: 0.85; }
+    .opacity-90 { opacity: 0.9; }
+
+    .shadow-\[0_4px_0_\#1E1B18\] { box-shadow: 0 4px 0 #1E1B18; }
+    .shadow-\[1\.5px_1\.5px_0px_\#1E1B18\] { box-shadow: 1.5px 1.5px 0 #1E1B18; }
+    .shadow-\[2px_2px_0px_\#1E1B18\] { box-shadow: 2px 2px 0 #1E1B18; }
+    .drop-shadow-\[1px_1px_0px_\#FFFFFF\] { filter: drop-shadow(1px 1px 0 #FFFFFF); }
+    .drop-shadow-\[2px_2px_0px_\#1E1B18\] { filter: drop-shadow(2px 2px 0 #1E1B18); }
+    .drop-shadow-\[3px_3px_0px_\#1E1B18\] { filter: drop-shadow(3px 3px 0 #1E1B18); }
+
+    .transform { transform: translate(0, 0); }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .translate-y-2 { transform: translateY(0.5rem); }
+    .-rotate-2 { transform: rotate(-2deg); }
+    .-rotate-3 { transform: rotate(-3deg); }
+    .rotate-2 { transform: rotate(2deg); }
+    .scale-105 { transform: scale(1.05); }
+    .scale-110 { transform: scale(1.1); }
+    .-translate-x-1\/2.-rotate-2 { transform: translateX(-50%) rotate(-2deg); }
+    .-translate-x-1\/2.rotate-2 { transform: translateX(-50%) rotate(2deg); }
+
+    .ring-2 { box-shadow: 0 0 0 2px #1E1B18; }
+    .ring-toon-ink { box-shadow: 0 0 0 2px #1E1B18, 3px 3px 0 #1E1B18; }
+    .ring-offset-1 { box-shadow: 0 0 0 1px #FFF8E7, 0 0 0 3px #1E1B18; }
+
+    /* Transitions */
+    .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4,0,0.2,1); }
+    .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4,0,0.2,1); }
+    .transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4,0,0.2,1); }
+    .transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4,0,0.2,1); }
+    .duration-150 { transition-duration: 150ms; }
+    .duration-200 { transition-duration: 200ms; }
+
+    .hover\:opacity-100:hover { opacity: 1; }
+    .hover\:underline:hover { text-decoration-line: underline; }
+    .hover\:brightness-95:hover { filter: brightness(0.95); }
+    .hover\:bg-toon-yellow:hover { background-color: #FDE047; }
+    .hover\:bg-toon-yellow\/25:hover { background-color: rgba(253,224,71,0.25); }
+    .hover\:bg-toon-yellow\/35:hover { background-color: rgba(253,224,71,0.35); }
+    .hover\:bg-toon-yellow\/60:hover { background-color: rgba(253,224,71,0.6); }
+    .hover\:bg-toon-sky\/20:hover { background-color: rgba(125,211,252,0.2); }
+    .hover\:bg-toon-coral:hover { background-color: #FF6B6B; }
+    .hover\:text-white:hover { color: #FFFFFF; }
+    .hover\:scale-\[1\.02\]:hover { transform: scale(1.02); }
+    .hover\:z-20:hover { z-index: 20; }
+    .active\:scale-90:active { transform: scale(0.9); }
+    .group:hover .group-hover\:translate-x-1 { transform: translateX(0.25rem); }
+    .focus\:outline-none:focus { outline: none; }
+    .focus\:ring-2:focus { box-shadow: 0 0 0 2px #FF6B6B, 3px 3px 0 #1E1B18; }
+    .selection\:bg-toon-yellow ::selection, ::selection { background-color: #FDE047; color: #1E1B18; }
+
+    /* Dark Mode Overrides */
+    .dark .dark\:bg-night-bg { background-color: #1A1826; }
+    .dark .dark\:bg-night-bg\/40 { background-color: rgba(26,24,38,0.4); }
+    .dark .dark\:bg-night-bg\/60 { background-color: rgba(26,24,38,0.6); }
+    .dark .dark\:bg-night-card { background-color: #252236; }
+    .dark .dark\:bg-night-subtle { background-color: #312D47; }
+    .dark .dark\:bg-night-subtle\/35 { background-color: rgba(49,45,71,0.35); }
+    .dark .dark\:bg-night-subtle\/70 { background-color: rgba(49,45,71,0.7); }
+    .dark .dark\:bg-night-subtle\/95 { background-color: rgba(49,45,71,0.95); }
+    .dark .dark\:bg-\[\#D94E4E\] { background-color: #D94E4E; }
+    .dark .dark\:bg-toon-yellow { background-color: #FDE047; }
+    .dark .dark\:text-night-ink { color: #FFF8E7; }
+    .dark .dark\:text-night-muted { color: #B8B0C8; }
+    .dark .dark\:text-night-muted\/70 { color: rgba(184,176,200,0.7); }
+    .dark .dark\:text-toon-ink { color: #1E1B18; }
+    .dark .dark\:text-toon-sky { color: #7DD3FC; }
+    .dark .dark\:text-toon-yellow { color: #FDE047; }
+    .dark .dark\:border-night-ink { border-color: #FFF8E7; }
+    .dark .dark\:border-night-ink\/25 { border-color: rgba(255,248,231,0.25); }
+    .dark .dark\:border-night-ink\/40 { border-color: rgba(255,248,231,0.4); }
+    .dark .dark\:divide-night-ink > :not([hidden]) ~ :not([hidden]) { border-color: #FFF8E7; }
+    .dark .dark\:divide-night-ink\/40 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255,248,231,0.4); }
+    .dark .dark\:shadow-\[0_4px_0_\#0D0B14\] { box-shadow: 0 4px 0 #0D0B14; }
+    .dark .dark\:drop-shadow-none { filter: none; }
+    .dark .dark\:hover\:bg-night-subtle\/50:hover { background-color: rgba(49,45,71,0.5); }
+    .dark .dark\:hover\:bg-night-subtle\/60:hover { background-color: rgba(49,45,71,0.6); }
+    .dark .dark\:hover\:bg-night-subtle\/70:hover { background-color: rgba(49,45,71,0.7); }
+    .dark .dark\:ring-white { box-shadow: 0 0 0 2px #FFFFFF, 3px 3px 0 #0D0B14; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:block { display: block; }
+      .sm\:inline { display: inline; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+      .sm\:gap-2 { gap: 0.5rem; }
+      .sm\:gap-2\.5 { gap: 0.625rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+      .sm\:px-14 { padding-left: 3.5rem; padding-right: 3.5rem; }
+      .sm\:w-13 { width: 3.25rem; } .sm\:h-13 { height: 3.25rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:inline { display: inline; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:block { display: block; }
+      .lg\:hidden { display: none !important; }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-9 { grid-column: span 9 / span 9; }
+      .lg\:col-span-3 { grid-column: span 3 / span 3; }
+      .lg\:gap-8 { gap: 2rem; }
+      .lg\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
+
+    /* Cartoon Comic Ink, Halftone Paper Texture & Playful Animations */
+    body {
+      background-color: #FFF8E7;
+      background-image:
+        radial-gradient(#E6D8B8 1.35px, transparent 1.35px),
+        radial-gradient(#EFE3C8 1.35px, #FFF8E7 1.35px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+    .dark body {
+      background-color: #1A1826;
+      background-image:
+        radial-gradient(#2D2942 1.35px, transparent 1.35px),
+        radial-gradient(#242036 1.35px, #1A1826 1.35px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    .toon-box { border: 3px solid #1E1B18; box-shadow: 5px 5px 0px #1E1B18; }
+    .dark .toon-box { border: 3px solid #FFF8E7; box-shadow: 5px 5px 0px #0D0B14; }
+    .toon-box-sm { border: 2.5px solid #1E1B18; box-shadow: 3px 3px 0px #1E1B18; }
+    .dark .toon-box-sm { border: 2.5px solid #FFF8E7; box-shadow: 3px 3px 0px #0D0B14; }
+
+    .toon-btn {
+      border: 2.5px solid #1E1B18;
+      box-shadow: 3px 3px 0px #1E1B18;
+      transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+    .toon-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0px #1E1B18; }
+    .toon-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px #1E1B18; }
+    .dark .toon-btn { border: 2.5px solid #FFF8E7; box-shadow: 3px 3px 0px #0D0B14; }
+    .dark .toon-btn:hover { box-shadow: 4px 4px 0px #0D0B14; }
+    .dark .toon-btn:active { box-shadow: 1px 1px 0px #0D0B14; }
+
+    .washi-tape {
+      background: repeating-linear-gradient(-45deg, rgba(255,107,107,0.85), rgba(255,107,107,0.85) 8px, rgba(253,224,71,0.9) 8px, rgba(253,224,71,0.9) 16px);
+      border: 2px solid #1E1B18;
+      box-shadow: 2px 2px 0px rgba(30,27,24,0.25);
+    }
+    .washi-tape-mint {
+      background: repeating-linear-gradient(45deg, rgba(134,239,172,0.9), rgba(134,239,172,0.9) 8px, rgba(125,211,252,0.9) 8px, rgba(125,211,252,0.9) 16px);
+      border: 2px solid #1E1B18;
+      box-shadow: 2px 2px 0px rgba(30,27,24,0.25);
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-4px) rotate(2deg); }
+    }
+    .mascot-float { animation: floatBob 3.2s ease-in-out infinite; }
+
+    @keyframes stampPop {
+      0% { transform: scale(0.5) rotate(-15deg); }
+      60% { transform: scale(1.2) rotate(6deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .animate-stamp { animation: stampPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    @keyframes burstOut {
+      0% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.4) rotate(220deg); }
+    }
+    .burst-particle { position: fixed; pointer-events: none; z-index: 9999; animation: burstOut 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .comic-strike { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: #FF6B6B; }
+
+    /* Calendar Grid Day Cell Styling */
+    .desk-day-cell {
+      min-height: 112px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      text-align: left;
+      position: relative;
+      transition: background-color 0.15s ease;
+    }
+    .desk-day-cell:hover { background-color: rgba(253, 224, 71, 0.2); }
+    .dark .desk-day-cell:hover { background-color: rgba(49, 45, 71, 0.55); }
+    .desk-day-cell.is-selected {
+      background-color: rgba(253, 224, 71, 0.35) !important;
+      box-shadow: inset 0 0 0 3px #FF6B6B;
+      z-index: 2;
+    }
+    .dark .desk-day-cell.is-selected {
+      background-color: rgba(49, 45, 71, 0.9) !important;
+      box-shadow: inset 0 0 0 3px #FDE047;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #D6C7A9; border: 1.5px solid #1E1B18; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #484266; border: 1.5px solid #FFF8E7; }
+
+    /* ==========================================================================
+       iPhone 11 (414x896) & Mobile STRICT NO-SCROLL Adaptation (<1024px)
+       ========================================================================== */
+    @media (max-width: 1023px) {
+      html, body {
+        height: 100dvh;
+        height: 100vh;
+        max-height: 100dvh;
+        overflow: hidden !important;
+        overscroll-behavior: none;
+      }
+
+      header {
+        flex-shrink: 0;
+        padding-top: env(safe-area-inset-top);
+        background-color: #FDE047 !important;
+      }
+      .dark header { background-color: #252236 !important; }
+      header > div {
+        width: 100% !important;
+        padding: 6px 10px !important;
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
+      }
+      #mascot-buddy svg { width: 34px !important; height: 34px !important; }
+      header h1 { font-size: 16px !important; line-height: 1.1 !important; }
+      #mascot-speech { display: none !important; }
+      header .inline-flex.rounded-full { font-size: 9px !important; padding: 1px 6px !important; }
+      header .toon-btn {
+        padding: 6px 8px !important;
+        border-radius: 10px !important;
+        border-width: 2px !important;
+        box-shadow: 2px 2px 0px #1E1B18 !important;
+      }
+
+      main {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        width: 100% !important;
+        overflow: hidden !important;
+        padding: 14px 8px 6px 8px !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      main > div {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0 !important;
+      }
+      main section {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        margin-top: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      main section > div[aria-hidden="true"] {
+        top: -12px !important;
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+      }
+      main section > div[aria-hidden="true"] > div {
+        width: 12px !important;
+        height: 22px !important;
+        border-width: 2px !important;
+      }
+      main section > .toon-box {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        border-width: 2.5px !important;
+        box-shadow: 3px 3px 0px #1E1B18 !important;
+      }
+
+      .bg-toon-coral {
+        padding: 14px 10px 8px 10px !important;
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
+        flex-shrink: 0 !important;
+      }
+      .bg-toon-coral > div:first-child { gap: 6px !important; min-width: 0; flex-wrap: wrap !important; }
+      .bg-toon-coral svg.w-8 { display: none !important; }
+      #current-month-year { font-size: 18px !important; line-height: 1.1 !important; }
+      #month-quarter-label { font-size: 10px !important; padding: 1px 6px !important; }
+      #btn-toggle-calendar-mode {
+        font-size: 10px !important;
+        padding: 3px 8px !important;
+        margin-left: 0 !important;
+        border-width: 2px !important;
+        box-shadow: 2px 2px 0px #1E1B18 !important;
+      }
+      #btn-prev-month, #btn-next-month {
+        padding: 5px !important;
+        border-width: 2px !important;
+        box-shadow: 2px 2px 0px #1E1B18 !important;
+      }
+      #btn-today {
+        padding: 4px 8px !important;
+        font-size: 10px !important;
+        border-width: 2px !important;
+        box-shadow: 2px 2px 0px #1E1B18 !important;
+      }
+
+      #desk-filter-bar, #schedule-filter-bar { padding: 5px 8px !important; gap: 4px !important; flex-shrink: 0 !important; }
+      #desk-filter-bar > span, #schedule-filter-bar .text-xs { display: none !important; }
+      .filter-chip { padding: 3px 7px !important; font-size: 10px !important; border-width: 1.5px !important; box-shadow: 1.5px 1.5px 0px #1E1B18 !important; }
+      #schedule-color-chips button.w-6 { width: 18px !important; height: 18px !important; }
+      #btn-top-add-schedule { padding: 3px 8px !important; font-size: 10px !important; border-width: 2px !important; box-shadow: 1.5px 1.5px 0px #1E1B18 !important; }
+
+      #desk-weekday-header { padding: 5px 0 !important; font-size: 11px !important; flex-shrink: 0 !important; }
+
+      #calendar-grid {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        grid-auto-rows: 1fr !important;
+        overflow: hidden !important;
+      }
+      .desk-day-cell {
+        min-height: 0 !important;
+        height: 100% !important;
+        padding: 3px 2px !important;
+        overflow: hidden !important;
+      }
+      .desk-day-num {
+        width: 22px !important;
+        height: 22px !important;
+        font-size: 11px !important;
+      }
+      .desk-stamp-badge {
+        width: 18px !important;
+        height: 18px !important;
+      }
+      .desk-stamp-badge svg { width: 12px !important; height: 12px !important; }
+
+      #schedule-timetable-wrapper {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+      }
+      #schedule-timetable-wrapper.hidden { display: none !important; }
+      #schedule-timetable-inner {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+      }
+      #mobile-schedule-title-strip {
+        flex-shrink: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 3px !important;
+        padding: 5px 8px !important;
+        border-top: 2.5px solid #1E1B18 !important;
+        background-color: #FEF3C7 !important;
+        overflow: hidden !important;
+      }
+      .dark #mobile-schedule-title-strip { border-top-color: #FFF8E7 !important; background-color: #312D47 !important; }
+      .grid-cols-\[64px_repeat\(7\,minmax\(0\,1fr\)\)\] { grid-template-columns: 40px repeat(7, minmax(0, 1fr)) !important; }
+
+      #mobile-sidebar-backdrop { display: none; }
+      #mobile-sidebar-backdrop.is-open { display: block; position: fixed; inset: 0; background: rgba(30,27,24,0.6); z-index: 35; }
+      aside { display: none !important; margin-top: 0 !important; }
+      aside.mobile-sheet-open {
+        display: flex !important;
+        position: fixed !important;
+        left: 0; right: 0; bottom: 0;
+        max-height: 82dvh;
+        z-index: 40;
+        background: #FFF8E7;
+        border-top: 3px solid #1E1B18;
+        border-radius: 20px 20px 0 0;
+        padding: 12px 12px calc(16px + env(safe-area-inset-bottom)) 12px !important;
+        overflow-y: auto !important;
+        gap: 16px !important;
+      }
+      .dark aside.mobile-sheet-open { background: #1A1826; border-top-color: #FFF8E7; }
+      aside.mobile-sheet-open .washi-tape, aside.mobile-sheet-open .washi-tape-mint { display: none !important; }
+
+      #mobile-bottom-bar {
+        display: flex !important;
+        flex-shrink: 0;
+        background: #FDE047;
+        border-top: 3px solid #1E1B18;
+        padding: 6px 10px calc(6px + env(safe-area-inset-bottom)) 10px;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 25;
+      }
+      .dark #mobile-bottom-bar { background: #252236; border-top-color: #FFF8E7; }
+
+      #event-modal .p-6, #schedule-modal .p-6 { padding: 14px !important; }
+      #toast-container { bottom: calc(64px + env(safe-area-inset-bottom)) !important; right: 12px !important; left: 12px !important; align-items: center; }
+    }
+  </style>
+</head>
+<body class="text-toon-ink dark:text-night-ink font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col selection:bg-toon-yellow">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- Mobile Sidebar Sheet Backdrop -->
+  <div id="mobile-sidebar-backdrop"></div>
+
+  <!-- Top Cartoon Desk Header (Solid Crisp, No Blur) -->
+  <header class="sticky top-0 z-30 bg-toon-yellow dark:bg-night-card border-b-[3px] border-toon-ink dark:border-night-ink shadow-[0_4px_0_#1E1B18] dark:shadow-[0_4px_0_#0D0B14]">
+    <div class="max-w-[1640px] w-[96vw] mx-auto px-2 sm:px-4 lg:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div id="mascot-buddy" class="mascot-float cursor-pointer select-none shrink-0" title="Click for a daily planning tip">
+          <svg class="w-12 h-12 sm:w-13 sm:h-13 drop-shadow-[3px_3px_0px_#1E1B18]" viewBox="0 0 64 64" fill="none">
+            <rect x="7" y="12" width="48" height="45" rx="10" fill="#FFFFFF" stroke="#1E1B18" stroke-width="3"/>
+            <path d="M7 22C7 16.4772 11.4772 12 17 12H45C50.5228 12 55 16.4772 55 22V26H7V22Z" fill="#FF6B6B" stroke="#1E1B18" stroke-width="3"/>
+            <rect x="17" y="6" width="5.5" height="11" rx="2.75" fill="#7DD3FC" stroke="#1E1B18" stroke-width="2.5"/>
+            <rect x="40.5" y="6" width="5.5" height="11" rx="2.75" fill="#7DD3FC" stroke="#1E1B18" stroke-width="2.5"/>
+            <line x1="15" y1="34" x2="25" y2="34" stroke="#1E1B18" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="15" y1="42" x2="22" y2="42" stroke="#1E1B18" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="15" y1="49" x2="26" y2="49" stroke="#1E1B18" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="42" cy="43" r="11.5" fill="#86EFAC" stroke="#1E1B18" stroke-width="2.8"/>
+            <path d="M37 43.2L40.4 46.6L47.5 39.2" stroke="#1E1B18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-display text-xl sm:text-2xl font-black tracking-tight text-toon-ink dark:text-night-ink drop-shadow-[1px_1px_0px_#FFFFFF] dark:drop-shadow-none">
+              Calendar Planner
+            </h1>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-display font-bold uppercase tracking-wider bg-toon-sky text-toon-ink border-2 border-toon-ink shadow-[2px_2px_0px_#1E1B18]">
+              Desk Planner
+            </span>
+          </div>
+          <p id="mascot-speech" class="text-xs font-bold text-toon-ink/80 dark:text-night-muted truncate">
+            "Organize your schedule and milestones with clarity."
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <button id="btn-export" type="button" class="toon-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-display font-bold bg-toon-sky text-toon-ink" title="Save JSON Backup">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path>
+          </svg>
+          <span class="hidden md:inline">Save Backup</span>
+        </button>
+
+        <button id="btn-import" type="button" class="toon-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-display font-bold bg-toon-lavender text-toon-ink" title="Load JSON Backup">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5-5 5M12 3v12"></path>
+          </svg>
+          <span class="hidden md:inline">Load Backup</span>
+        </button>
+        <input type="file" id="file-import" accept=".json,application/json" class="hidden">
+
+        <button id="btn-theme" type="button" class="toon-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-display font-bold bg-white dark:bg-night-subtle text-toon-ink dark:text-night-ink" aria-label="Toggle Day or Night Theme" title="Switch Day / Night Mode">
+          <svg id="icon-sun" class="w-4 h-4 hidden text-toon-yellow" fill="currentColor" stroke="#1E1B18" stroke-width="1.5" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"></path>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 text-indigo-600" fill="currentColor" stroke="#1E1B18" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+          <span id="theme-label" class="hidden sm:inline">Night</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-[1640px] w-[96vw] mx-auto px-2 sm:px-4 lg:px-6 pt-9 pb-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-start">
+
+      <!-- Left: Spiral-Bound Calendar Board -->
+      <section class="lg:col-span-9 relative mt-3">
+        <!-- Physical 3D Cartoon Spiral Binder Rings -->
+        <div aria-hidden="true" class="absolute -top-5 left-0 right-0 z-20 flex justify-around px-6 sm:px-14 pointer-events-none">
+          <div class="w-4.5 h-9 rounded-full bg-gradient-to-b from-slate-200 via-white to-slate-400 border-[2.5px] border-toon-ink shadow-[2px_2px_0px_#1E1B18]"></div>
+          <div class="w-4.5 h-9 rounded-full bg-gradient-to-b from-slate-200 via-white to-slate-400 border-[2.5px] border-toon-ink shadow-[2px_2px_0px_#1E1B18]"></div>
+          <div class="w-4.5 h-9 rounded-full bg-gradient-to-b from-slate-200 via-white to-slate-400 border-[2.5px] border-toon-ink shadow-[2px_2px_0px_#1E1B18]"></div>
+          <div class="w-4.5 h-9 rounded-full bg-gradient-to-b from-slate-200 via-white to-slate-400 border-[2.5px] border-toon-ink shadow-[2px_2px_0px_#1E1B18]"></div>
+          <div class="w-4.5 h-9 rounded-full bg-gradient-to-b from-slate-200 via-white to-slate-400 border-[2.5px] border-toon-ink shadow-[2px_2px_0px_#1E1B18]"></div>
+          <div class="hidden sm:block w-4.5 h-9 rounded-full bg-gradient-to-b from-slate-200 via-white to-slate-400 border-[2.5px] border-toon-ink shadow-[2px_2px_0px_#1E1B18]"></div>
+          <div class="hidden sm:block w-4.5 h-9 rounded-full bg-gradient-to-b from-slate-200 via-white to-slate-400 border-[2.5px] border-toon-ink shadow-[2px_2px_0px_#1E1B18]"></div>
+          <div class="hidden lg:block w-4.5 h-9 rounded-full bg-gradient-to-b from-slate-200 via-white to-slate-400 border-[2.5px] border-toon-ink shadow-[2px_2px_0px_#1E1B18]"></div>
+        </div>
+
+        <div class="toon-box bg-toon-card dark:bg-night-card rounded-2xl overflow-hidden">
+          <!-- Coral Banner -->
+          <div class="bg-toon-coral dark:bg-[#D94E4E] pt-7 pb-5 px-5 sm:px-8 border-b-[3px] border-toon-ink dark:border-night-ink flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center flex-wrap gap-3">
+              <svg class="w-8 h-8 text-toon-yellow shrink-0 drop-shadow-[2px_2px_0px_#1E1B18]" viewBox="0 0 24 24" fill="currentColor" stroke="#1E1B18" stroke-width="2">
+                <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <h2 id="current-month-year" class="font-display text-3xl sm:text-4xl font-black tracking-tight text-white drop-shadow-[2px_2px_0px_#1E1B18]">
+                  Month Year
+                </h2>
+              </div>
+              <span id="month-quarter-label" class="px-3 py-1 rounded-lg bg-toon-yellow text-toon-ink text-xs sm:text-sm font-display font-black border-2 border-toon-ink shadow-[2px_2px_0px_#1E1B18] -rotate-2">
+                Q4
+              </span>
+
+              <button id="btn-toggle-calendar-mode" type="button" class="toon-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-display font-black bg-toon-sky text-toon-ink ml-1" title="Switch between Desk Calendar and Schedule Calendar">
+                <svg id="mode-icon-schedule" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="3"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                  <path d="M8 14h2v2H8zM14 14h2v2h-2zM8 18h6"/>
+                </svg>
+                <svg id="mode-icon-desk" class="w-4 h-4 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="3"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                  <path d="M9 16l2 2 4-4"/>
+                </svg>
+                <span id="calendar-mode-label">Schedule Calendar</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="btn-prev-month" type="button" class="toon-btn p-2 rounded-xl bg-white text-toon-ink" aria-label="Previous" title="Previous">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button id="btn-today" type="button" class="toon-btn px-3.5 py-1.5 rounded-xl text-xs font-display font-black uppercase tracking-wider bg-toon-yellow text-toon-ink">
+                Today
+              </button>
+              <button id="btn-next-month" type="button" class="toon-btn p-2 rounded-xl bg-white text-toon-ink" aria-label="Next" title="Next">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Desk Filter Bar -->
+          <div id="desk-filter-bar" class="px-4 sm:px-6 py-3 bg-toon-cream/80 dark:bg-night-subtle/70 border-b-[2.5px] border-toon-ink dark:border-night-ink flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink">Categories:</span>
+            <div id="category-filter-bar" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <button type="button" data-filter="all" class="filter-chip toon-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-display font-black bg-toon-ink text-white dark:bg-toon-yellow dark:text-toon-ink">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>All Items</span>
+              </button>
+              <button type="button" data-filter="study" class="filter-chip toon-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-display font-bold bg-toon-sky text-toon-ink opacity-85 hover:opacity-100">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                <span>Study</span>
+              </button>
+              <button type="button" data-filter="business" class="filter-chip toon-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-display font-bold bg-toon-orange text-toon-ink opacity-85 hover:opacity-100">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                <span>Business</span>
+              </button>
+              <button type="button" data-filter="fitness" class="filter-chip toon-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-display font-bold bg-toon-mint text-toon-ink opacity-85 hover:opacity-100">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>
+                <span>Fitness</span>
+              </button>
+              <button type="button" data-filter="personal" class="filter-chip toon-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-display font-bold bg-toon-pink text-toon-ink opacity-85 hover:opacity-100">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                <span>Personal</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Schedule Filter Bar -->
+          <div id="schedule-filter-bar" class="hidden px-4 sm:px-6 py-3 bg-toon-cream/80 dark:bg-night-subtle/70 border-b-[2.5px] border-toon-ink dark:border-night-ink flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink">Schedule Filter:</span>
+              <div id="schedule-color-chips" class="flex flex-wrap items-center gap-1.5"></div>
+            </div>
+            <button id="btn-top-add-schedule" type="button" class="toon-btn inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-[11px] font-display font-black uppercase tracking-wider bg-toon-mint text-toon-ink shrink-0">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>New Schedule</span>
+            </button>
+          </div>
+
+          <!-- Desk Weekday Header -->
+          <div id="desk-weekday-header" class="grid grid-cols-7 border-b-[2.5px] border-toon-ink dark:border-night-ink bg-toon-bg dark:bg-night-bg text-center text-sm sm:text-base font-display font-black uppercase tracking-wider py-3">
+            <div class="text-toon-coral">Sun</div>
+            <div class="text-toon-ink dark:text-night-ink">Mon</div>
+            <div class="text-toon-ink dark:text-night-ink">Tue</div>
+            <div class="text-toon-ink dark:text-night-ink">Wed</div>
+            <div class="text-toon-ink dark:text-night-ink">Thu</div>
+            <div class="text-toon-ink dark:text-night-ink">Fri</div>
+            <div class="text-sky-600 dark:text-toon-sky">Sat</div>
+          </div>
+
+          <!-- Desk Monthly Grid -->
+          <div id="calendar-grid" class="grid grid-cols-7 divide-x-[2px] divide-y-[2px] divide-toon-ink dark:divide-night-ink"></div>
+
+          <!-- Schedule Weekly Timetable -->
+          <div id="schedule-timetable-wrapper" class="hidden overflow-hidden bg-toon-card dark:bg-night-card">
+            <div id="schedule-timetable-inner" class="w-full"></div>
+            <div id="mobile-schedule-title-strip" class="hidden lg:hidden" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Sidebar / Mobile Sheet -->
+      <aside id="sidebar-aside" class="lg:col-span-3 flex flex-col gap-8 mt-3">
+        <div class="lg:hidden flex items-center justify-between pb-2 border-b-[2.5px] border-toon-ink dark:border-night-ink">
+          <span class="font-display text-sm font-black uppercase tracking-wider text-toon-ink dark:text-night-ink">Day Details &amp; Stamps</span>
+          <button id="btn-close-mobile-sheet" type="button" class="toon-btn px-3 py-1 rounded-lg bg-toon-coral text-white text-xs font-display font-black">Done</button>
+        </div>
+
+        <!-- DESK SIDEBAR -->
+        <div id="desk-sidebar" class="flex flex-col gap-8">
+          <div class="relative">
+            <div aria-hidden="true" class="washi-tape w-24 h-5 rounded-xs absolute -top-2.5 left-1/2 -translate-x-1/2 -rotate-2 z-20"></div>
+            <div class="toon-box bg-toon-card dark:bg-night-card rounded-2xl overflow-hidden">
+              <div class="px-5 pt-6 pb-4 bg-toon-sky/45 dark:bg-night-subtle border-b-[2.5px] border-toon-ink dark:border-night-ink flex items-start justify-between gap-3">
+                <div>
+                  <span id="selected-day-kicker" class="inline-block px-2 py-0.5 rounded-md bg-white dark:bg-night-card border-2 border-toon-ink dark:border-night-ink text-[11px] font-display font-black uppercase tracking-wider text-toon-coral">Today</span>
+                  <h3 id="selected-date-heading" class="font-display text-xl font-black text-toon-ink dark:text-night-ink mt-1.5 leading-snug">Date Heading</h3>
+                </div>
+                <button id="btn-open-add-modal" type="button" class="toon-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-display font-black uppercase tracking-wider bg-toon-mint text-toon-ink shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <span>Add Entry</span>
+                </button>
+              </div>
+
+              <div class="px-5 py-3 bg-toon-cream/70 dark:bg-night-bg/60 border-b-[2.5px] border-toon-ink dark:border-night-ink">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[11px] font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink">Daily Status Stamp:</span>
+                  <button id="btn-clear-sticker" type="button" class="text-[11px] font-display font-bold text-toon-coral hover:underline hidden">Clear stamp</button>
+                </div>
+                <div id="sticker-picker" class="grid grid-cols-5 gap-1.5"></div>
+              </div>
+
+              <div id="day-items-list" class="p-4 sm:p-5 space-y-3 max-h-[410px] overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div aria-hidden="true" class="washi-tape-mint w-24 h-5 rounded-xs absolute -top-2.5 left-1/2 -translate-x-1/2 rotate-2 z-20"></div>
+            <div class="toon-box bg-[#FFFBEB] dark:bg-night-card rounded-2xl overflow-hidden">
+              <div class="px-5 pt-5 pb-3.5 bg-toon-yellow/75 dark:bg-night-subtle border-b-[2.5px] border-toon-ink dark:border-night-ink flex items-center justify-between">
+                <div>
+                  <h3 class="font-display text-base font-black text-toon-ink dark:text-night-ink flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-toon-coral shrink-0" viewBox="0 0 24 24" fill="currentColor" stroke="#1E1B18" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    <span>Upcoming Schedule</span>
+                  </h3>
+                  <p class="text-[11px] font-bold text-toon-ink/75 dark:text-night-muted">Pending items from today onward</p>
+                </div>
+                <span id="upcoming-count" class="inline-flex items-center justify-center shrink-0 min-w-[28px] h-7 px-2 leading-none whitespace-nowrap rounded-full text-xs font-display font-black tabular-nums border-2 border-toon-ink bg-toon-coral text-white shadow-[2px_2px_0px_#1E1B18]">0</span>
+              </div>
+              <div id="upcoming-items-list" class="divide-y-[2px] divide-toon-ink/20 dark:divide-night-ink/40 max-h-[280px] overflow-y-auto"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCHEDULE SIDEBAR -->
+        <div id="schedule-sidebar" class="hidden flex-col gap-8">
+          <div class="relative">
+            <div aria-hidden="true" class="washi-tape w-24 h-5 rounded-xs absolute -top-2.5 left-1/2 -translate-x-1/2 -rotate-2 z-20"></div>
+            <div class="toon-box bg-toon-card dark:bg-night-card rounded-2xl overflow-hidden">
+              <div class="px-5 pt-6 pb-4 bg-toon-lavender/55 dark:bg-night-subtle border-b-[2.5px] border-toon-ink dark:border-night-ink flex items-start justify-between gap-3">
+                <div>
+                  <span id="schedule-day-kicker" class="inline-block px-2 py-0.5 rounded-md bg-white dark:bg-night-card border-2 border-toon-ink dark:border-night-ink text-[11px] font-display font-black uppercase tracking-wider text-toon-coral">Active Today</span>
+                  <h3 id="schedule-date-heading" class="font-display text-xl font-black text-toon-ink dark:text-night-ink mt-1.5 leading-snug">Date Heading</h3>
+                </div>
+                <button id="btn-open-add-schedule" type="button" class="toon-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-display font-black uppercase tracking-wider bg-toon-mint text-toon-ink shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <span>Add</span>
+                </button>
+              </div>
+              <div id="active-schedules-list" class="p-4 sm:p-5 space-y-3 max-h-[380px] overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div aria-hidden="true" class="washi-tape-mint w-24 h-5 rounded-xs absolute -top-2.5 left-1/2 -translate-x-1/2 rotate-2 z-20"></div>
+            <div class="toon-box bg-[#FFFBEB] dark:bg-night-card rounded-2xl overflow-hidden">
+              <div class="px-5 pt-5 pb-3.5 bg-toon-sky/55 dark:bg-night-subtle border-b-[2.5px] border-toon-ink dark:border-night-ink flex items-center justify-between">
+                <div>
+                  <h3 class="font-display text-base font-black text-toon-ink dark:text-night-ink flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-toon-ink dark:text-toon-yellow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                    <span>My Schedules</span>
+                  </h3>
+                  <p class="text-[11px] font-bold text-toon-ink/75 dark:text-night-muted">Toggle visibility or edit rules</p>
+                </div>
+                <span id="total-schedules-count" class="inline-flex items-center justify-center shrink-0 min-w-[28px] h-7 px-2 leading-none whitespace-nowrap rounded-full text-xs font-display font-black tabular-nums border-2 border-toon-ink bg-toon-yellow text-toon-ink shadow-[2px_2px_0px_#1E1B18]">0</span>
+              </div>
+              <div id="all-schedules-list" class="p-4 space-y-2.5 max-h-[340px] overflow-y-auto"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Action Bar -->
+  <nav id="mobile-bottom-bar" class="hidden lg:hidden" aria-label="Mobile Quick Actions">
+    <button id="btn-mobile-open-sheet" type="button" class="toon-btn flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-display font-black bg-toon-sky text-toon-ink">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span id="mobile-selected-label">Agenda &amp; Stamps</span>
+    </button>
+    <button id="btn-mobile-quick-add" type="button" class="toon-btn inline-flex items-center justify-center gap-1 px-4 py-2 rounded-xl text-xs font-display font-black uppercase tracking-wider bg-toon-mint text-toon-ink shrink-0">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <span>Add</span>
+    </button>
+  </nav>
+
+  <!-- Add / Edit Desk Entry Modal (No Blur, Crisp Edges) -->
+  <div id="event-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-toon-ink/60">
+    <div class="toon-box bg-toon-card dark:bg-night-card rounded-2xl w-full max-w-md overflow-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="px-6 py-4 border-b-[3px] border-toon-ink dark:border-night-ink bg-toon-yellow dark:bg-night-subtle flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-toon-coral shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <h3 id="modal-title" class="font-display text-lg font-black text-toon-ink dark:text-night-ink">New Calendar Entry</h3>
+        </div>
+        <button id="btn-close-modal" type="button" class="toon-btn p-1.5 rounded-lg bg-toon-coral text-white" aria-label="Close modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <form id="event-form" class="p-6 space-y-4">
+        <input type="hidden" id="event-id">
+        <div>
+          <label for="event-date" class="block text-xs font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink mb-1.5">Date</label>
+          <input type="date" id="event-date" required class="toon-box-sm w-full px-3.5 py-2 rounded-xl bg-toon-bg dark:bg-night-bg text-toon-ink dark:text-night-ink font-mono text-sm tabular-nums focus:outline-none focus:ring-2">
+        </div>
+        <div>
+          <label for="event-title" class="block text-xs font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink mb-1.5">Title <span class="text-toon-coral">*</span></label>
+          <input type="text" id="event-title" required placeholder="e.g., Quarterly Review, Exam Prep, Morning Run" class="toon-box-sm w-full px-3.5 py-2 rounded-xl bg-toon-bg dark:bg-night-bg text-toon-ink dark:text-night-ink text-sm font-bold placeholder-toon-muted/60 focus:outline-none focus:ring-2">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="min-w-0">
+            <label for="event-time" class="block text-xs font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink mb-1.5">Time (Optional)</label>
+            <input type="time" id="event-time" class="toon-box-sm w-full px-3.5 py-2 rounded-xl bg-toon-bg dark:bg-night-bg text-toon-ink dark:text-night-ink font-mono text-sm tabular-nums focus:outline-none focus:ring-2">
+          </div>
+          <div class="min-w-0">
+            <label for="event-category" class="block text-xs font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink mb-1.5">Category</label>
+            <select id="event-category" class="toon-box-sm w-full px-3.5 py-2 rounded-xl bg-toon-bg dark:bg-night-bg text-toon-ink dark:text-night-ink text-sm font-bold focus:outline-none focus:ring-2">
+              <option value="study">Study / Academic</option>
+              <option value="business">Business / Projects</option>
+              <option value="fitness">Fitness / Wellness</option>
+              <option value="personal">Personal</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="event-notes" class="block text-xs font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink mb-1.5">Notes</label>
+          <textarea id="event-notes" rows="3" placeholder="Add agenda details, checklists, or key reminders..." class="toon-box-sm w-full px-3.5 py-2 rounded-xl bg-toon-bg dark:bg-night-bg text-toon-ink dark:text-night-ink text-sm placeholder-toon-muted/60 focus:outline-none focus:ring-2 resize-none"></textarea>
+        </div>
+        <div class="flex items-center gap-2.5 pt-1">
+          <input type="checkbox" id="event-completed" class="w-5 h-5 rounded-md accent-toon-coral border-2 border-toon-ink cursor-pointer">
+          <label for="event-completed" class="text-xs font-display font-bold text-toon-ink dark:text-night-ink select-none cursor-pointer">Mark item as completed</label>
+        </div>
+        <div class="pt-4 border-t-[2.5px] border-toon-ink dark:border-night-ink flex items-center justify-end gap-2.5">
+          <button type="button" id="btn-cancel-modal" class="toon-btn px-4 py-2 rounded-xl text-xs font-display font-black uppercase tracking-wider bg-white dark:bg-night-subtle text-toon-ink dark:text-night-ink">Cancel</button>
+          <button type="submit" class="toon-btn px-4 py-2 rounded-xl text-xs font-display font-black uppercase tracking-wider bg-toon-mint text-toon-ink">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Recurring Schedule Modal -->
+  <div id="schedule-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-toon-ink/60">
+    <div class="toon-box bg-toon-card dark:bg-night-card rounded-2xl w-full max-w-lg overflow-hidden max-h-[92vh] flex flex-col" role="dialog" aria-modal="true" aria-labelledby="schedule-modal-title">
+      <div class="px-6 py-4 border-b-[3px] border-toon-ink dark:border-night-ink bg-toon-sky dark:bg-night-subtle flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-toon-ink dark:text-toon-yellow shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h2v2H8zM14 14h2v2h-2z"/></svg>
+          <h3 id="schedule-modal-title" class="font-display text-lg font-black text-toon-ink dark:text-night-ink">New Recurring Schedule</h3>
+        </div>
+        <button id="btn-close-schedule-modal" type="button" class="toon-btn p-1.5 rounded-lg bg-toon-coral text-white" aria-label="Close schedule modal">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <form id="schedule-form" class="p-6 space-y-4 overflow-y-auto">
+        <input type="hidden" id="schedule-id">
+        <div>
+          <label for="schedule-title" class="block text-xs font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink mb-1.5">Schedule Title <span class="text-toon-coral">*</span></label>
+          <input type="text" id="schedule-title" required placeholder="e.g., CS101 Lecture, Gym Split, Work Shift" class="toon-box-sm w-full px-3.5 py-2 rounded-xl bg-toon-bg dark:bg-night-bg text-toon-ink dark:text-night-ink text-sm font-bold placeholder-toon-muted/60 focus:outline-none focus:ring-2">
+        </div>
+        <div>
+          <span class="block text-xs font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink mb-2">Schedule Color</span>
+          <div id="schedule-color-picker" class="grid grid-cols-4 sm:grid-cols-8 gap-2"></div>
+          <input type="hidden" id="schedule-color" value="coral">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="min-w-0">
+            <label for="schedule-start-time" class="block text-xs font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink mb-1.5">Start Time (Optional)</label>
+            <input type="time" id="schedule-start-time" class="toon-box-sm w-full px-3.5 py-2 rounded-xl bg-toon-bg dark:bg-night-bg text-toon-ink dark:text-night-ink font-mono text-sm tabular-nums focus:outline-none focus:ring-2">
+          </div>
+          <div class="min-w-0">
+            <label for="schedule-end-time" class="block text-xs font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink mb-1.5">End Time (Optional)</label>
+            <input type="time" id="schedule-end-time" class="toon-box-sm w-full px-3.5 py-2 rounded-xl bg-toon-bg dark:bg-night-bg text-toon-ink dark:text-night-ink font-mono text-sm tabular-nums focus:outline-none focus:ring-2">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="min-w-0">
+            <label for="schedule-start-date" class="block text-xs font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink mb-1.5">Start Date <span class="text-toon-coral">*</span></label>
+            <input type="date" id="schedule-start-date" required class="toon-box-sm w-full px-3.5 py-2 rounded-xl bg-toon-bg dark:bg-night-bg text-toon-ink dark:text-night-ink font-mono text-sm tabular-nums focus:outline-none focus:ring-2">
+          </div>
+          <div class="min-w-0">
+            <label for="schedule-end-date" class="block text-xs font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink mb-1.5">End Date (Optional)</label>
+            <input type="date" id="schedule-end-date" class="toon-box-sm w-full px-3.5 py-2 rounded-xl bg-toon-bg dark:bg-night-bg text-toon-ink dark:text-night-ink font-mono text-sm tabular-nums focus:outline-none focus:ring-2">
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink">Repeat on Days</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="btn-days-weekdays" class="text-[10px] font-display font-black px-2 py-0.5 rounded-md bg-toon-cream dark:bg-night-subtle border border-toon-ink dark:border-night-ink hover:bg-toon-yellow">Mon–Fri</button>
+              <button type="button" id="btn-days-all" class="text-[10px] font-display font-black px-2 py-0.5 rounded-md bg-toon-cream dark:bg-night-subtle border border-toon-ink dark:border-night-ink hover:bg-toon-yellow">Every Day</button>
+              <button type="button" id="btn-days-clear" class="text-[10px] font-display font-black px-2 py-0.5 rounded-md bg-white dark:bg-night-bg border border-toon-ink dark:border-night-ink hover:bg-toon-coral hover:text-white">Clear</button>
+            </div>
+          </div>
+          <div id="schedule-days-picker" class="grid grid-cols-7 gap-1.5"></div>
+          <p class="text-[11px] font-bold text-toon-muted dark:text-night-muted mt-1.5">Leave all days unselected to schedule every day inside the selected date range.</p>
+        </div>
+        <div>
+          <label for="schedule-notes" class="block text-xs font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink mb-1.5">Notes</label>
+          <textarea id="schedule-notes" rows="2" placeholder="Room number, instructor, gear needed, or routine details..." class="toon-box-sm w-full px-3.5 py-2 rounded-xl bg-toon-bg dark:bg-night-bg text-toon-ink dark:text-night-ink text-sm placeholder-toon-muted/60 focus:outline-none focus:ring-2 resize-none"></textarea>
+        </div>
+        <div class="pt-4 border-t-[2.5px] border-toon-ink dark:border-night-ink flex items-center justify-end gap-2.5">
+          <button type="button" id="btn-cancel-schedule-modal" class="toon-btn px-4 py-2 rounded-xl text-xs font-display font-black uppercase tracking-wider bg-white dark:bg-night-subtle text-toon-ink dark:text-night-ink">Cancel</button>
+          <button type="submit" class="toon-btn px-4 py-2 rounded-xl text-xs font-display font-black uppercase tracking-wider bg-toon-mint text-toon-ink">Save Schedule</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-toon-ink/60">
+    <div class="toon-box bg-toon-card dark:bg-night-card rounded-2xl w-full max-w-sm p-6 space-y-4" role="dialog" aria-modal="true">
+      <div>
+        <span id="delete-modal-badge" class="inline-block px-2 py-0.5 rounded-md bg-toon-coral text-white border-2 border-toon-ink text-[11px] font-display font-black uppercase tracking-wider">Remove Entry</span>
+        <h4 id="delete-modal-heading" class="font-display text-lg font-black text-toon-ink dark:text-night-ink mt-2">Delete this schedule item?</h4>
+        <p class="text-xs font-bold text-toon-muted dark:text-night-muted mt-1.5 leading-relaxed">
+          "<span id="delete-item-name" class="text-toon-ink dark:text-night-ink underline decoration-toon-coral decoration-2"></span>" will be permanently removed from your planner.
+        </p>
+      </div>
+      <div class="flex items-center justify-end gap-2.5 pt-3 border-t-[2.5px] border-toon-ink dark:border-night-ink">
+        <button id="btn-cancel-delete" type="button" class="toon-btn px-3.5 py-1.5 rounded-xl text-xs font-display font-black uppercase tracking-wider bg-white dark:bg-night-subtle text-toon-ink dark:text-night-ink">Keep</button>
+        <button id="btn-confirm-delete" type="button" class="toon-btn px-4 py-1.5 rounded-xl text-xs font-display font-black uppercase tracking-wider bg-toon-coral text-white">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'localplan_calendar_events_v1';
+      const STICKERS_KEY = 'localplan_day_stickers_v1';
+      const SCHEDULES_KEY = 'localplan_schedules_v1';
+      const THEME_KEY = 'localplan_theme_preference';
+
+      const WEEKDAYS_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const TIMETABLE_START_HOUR = 5;
+      const TIMETABLE_END_HOUR = 23;
+
+      function isMobileViewport() { return window.innerWidth < 1024; }
+      function getHourHeightPx() { return isMobileViewport() ? 22 : 28; }
+
+      const SCHEDULE_COLORS = {
+        coral:    { label: 'Coral',    hex: '#FF6B6B', textHex: '#FFFFFF', bg: 'bg-toon-coral',    text: 'text-white',    cardBg: 'bg-[#FFF1F1] dark:bg-night-subtle' },
+        sky:      { label: 'Sky',      hex: '#7DD3FC', textHex: '#1E1B18', bg: 'bg-toon-sky',      text: 'text-toon-ink', cardBg: 'bg-[#EFF9FF] dark:bg-night-subtle' },
+        mint:     { label: 'Mint',     hex: '#86EFAC', textHex: '#1E1B18', bg: 'bg-toon-mint',     text: 'text-toon-ink', cardBg: 'bg-[#EFFDF3] dark:bg-night-subtle' },
+        yellow:   { label: 'Yellow',   hex: '#FDE047', textHex: '#1E1B18', bg: 'bg-toon-yellow',   text: 'text-toon-ink', cardBg: 'bg-[#FEFCE8] dark:bg-night-subtle' },
+        lavender: { label: 'Lavender', hex: '#D8B4FE', textHex: '#1E1B18', bg: 'bg-toon-lavender', text: 'text-toon-ink', cardBg: 'bg-[#F8F0FF] dark:bg-night-subtle' },
+        orange:   { label: 'Orange',   hex: '#FDBA74', textHex: '#1E1B18', bg: 'bg-toon-orange',   text: 'text-toon-ink', cardBg: 'bg-[#FFF5EB] dark:bg-night-subtle' },
+        pink:     { label: 'Pink',     hex: '#FDA4AF', textHex: '#1E1B18', bg: 'bg-toon-pink',     text: 'text-toon-ink', cardBg: 'bg-[#FFF0F3] dark:bg-night-subtle' },
+        teal:     { label: 'Teal',     hex: '#5EEAD4', textHex: '#1E1B18', bg: 'bg-toon-teal',     text: 'text-toon-ink', cardBg: 'bg-[#EEFFFC] dark:bg-night-subtle' }
+      };
+
+      const CATEGORIES = {
+        study: {
+          label: 'Study / Academic',
+          short: 'Study',
+          iconSvg: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+          bg: 'bg-toon-sky',
+          hex: '#7DD3FC',
+          pill: 'bg-toon-sky text-toon-ink border-[1.5px] border-toon-ink font-bold',
+          cardAccent: 'bg-[#EFF9FF] dark:bg-night-subtle'
+        },
+        business: {
+          label: 'Business / Projects',
+          short: 'Business',
+          iconSvg: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>',
+          bg: 'bg-toon-orange',
+          hex: '#FDBA74',
+          pill: 'bg-toon-orange text-toon-ink border-[1.5px] border-toon-ink font-bold',
+          cardAccent: 'bg-[#FFF5EB] dark:bg-night-subtle'
+        },
+        fitness: {
+          label: 'Fitness / Wellness',
+          short: 'Fitness',
+          iconSvg: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>',
+          bg: 'bg-toon-mint',
+          hex: '#86EFAC',
+          pill: 'bg-toon-mint text-toon-ink border-[1.5px] border-toon-ink font-bold',
+          cardAccent: 'bg-[#EFFDF3] dark:bg-night-subtle'
+        },
+        personal: {
+          label: 'Personal',
+          short: 'Personal',
+          iconSvg: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>',
+          bg: 'bg-toon-pink',
+          hex: '#FDA4AF',
+          pill: 'bg-toon-pink text-toon-ink border-[1.5px] border-toon-ink font-bold',
+          cardAccent: 'bg-[#FFF0F3] dark:bg-night-subtle'
+        }
+      };
+
+      const STICKERS = [
+        {
+          id: 'sunny',
+          label: 'Energized',
+          bg: 'bg-toon-yellow',
+          svg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="5" fill="#FDE047" stroke="#1E1B18" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="#1E1B18" stroke-width="2" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: 'fire',
+          label: 'High Output',
+          bg: 'bg-toon-coral',
+          svg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M12 2C9 6 6 9 6 14a6 6 0 0012 0c0-3-1.5-5-3-7 0 2-1.5 3-2.5 3 1-3 .5-6-0.5-8z" fill="#FF6B6B" stroke="#1E1B18" stroke-width="2" stroke-linejoin="round"/><path d="M12 12c-1.5 2-2 3.5-2 5a2 2 0 004 0c0-1.5-.8-3-2-5z" fill="#FDE047"/></svg>'
+        },
+        {
+          id: 'star',
+          label: 'Milestone',
+          bg: 'bg-toon-mint',
+          svg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5z" fill="#FDE047" stroke="#1E1B18" stroke-width="2" stroke-linejoin="round"/></svg>'
+        },
+        {
+          id: 'coffee',
+          label: 'Deep Focus',
+          bg: 'bg-toon-orange',
+          svg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M4 9h12v6a5 5 0 01-5 5H9a5 5 0 01-5-5V9z" fill="#7DD3FC" stroke="#1E1B18" stroke-width="2"/><path d="M16 11h2a2 2 0 010 4h-2" stroke="#1E1B18" stroke-width="2" stroke-linecap="round"/><path d="M8 4v2M12 3v3" stroke="#1E1B18" stroke-width="2" stroke-linecap="round"/></svg>'
+        },
+        {
+          id: 'cloud',
+          label: 'Balanced',
+          bg: 'bg-toon-lavender',
+          svg: '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M6.5 18h11a4.5 4.5 0 00.7-8.94A6 6 0 006.4 8.2 4.5 4.5 0 006.5 18z" fill="#FFFFFF" stroke="#1E1B18" stroke-width="2" stroke-linejoin="round"/></svg>'
+        }
+      ];
+
+      const MASCOT_QUOTES = [
+        '"Organize your schedule and milestones with clarity."',
+        '"Switch to Schedule Calendar for color-coded repeating routines."',
+        '"Plan ahead by tagging key dates with status stamps."',
+        '"Export a JSON backup anytime to archive your entire planner."',
+        '"Steady daily progress builds lasting momentum."'
+      ];
+
+      function formatDateISO(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseDateISO(isoStr) {
+        const [y, m, d] = isoStr.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      const todayObj = new Date();
+      const todayISO = formatDateISO(todayObj);
+
+      let state = {
+        mode: 'desk',
+        currentYear: todayObj.getFullYear(),
+        currentMonth: todayObj.getMonth(),
+        selectedDate: todayISO,
+        activeFilter: 'all',
+        scheduleColorFilter: 'all',
+        events: [],
+        stickers: {},
+        schedules: [],
+        pendingDeleteId: null,
+        pendingDeleteType: null,
+        modalSelectedDays: []
+      };
+
+      /* ==========================================================================
+         LocalStorage Persistence (Clean Slate — No Sample Data)
+         ========================================================================== */
+      function loadData() {
+        try {
+          const rawStickers = localStorage.getItem(STICKERS_KEY);
+          if (rawStickers) {
+            const parsed = JSON.parse(rawStickers);
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) state.stickers = parsed;
+          }
+        } catch (err) { state.stickers = {}; }
+
+        try {
+          const rawSchedules = localStorage.getItem(SCHEDULES_KEY);
+          if (rawSchedules) {
+            const parsed = JSON.parse(rawSchedules);
+            if (Array.isArray(parsed)) state.schedules = parsed;
+          }
+        } catch (err) { state.schedules = []; }
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) state.events = parsed;
+          }
+        } catch (err) { state.events = []; }
+      }
+
+      function saveEvents() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.events)); } catch (e) {} }
+      function saveStickers() { try { localStorage.setItem(STICKERS_KEY, JSON.stringify(state.stickers)); } catch (e) {} }
+      function saveSchedules() { try { localStorage.setItem(SCHEDULES_KEY, JSON.stringify(state.schedules)); } catch (e) {} }
+      function generateId(prefix = 'evt') { return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 7)}`; }
+
+      function initTheme() { applyTheme(localStorage.getItem(THEME_KEY) === 'dark'); }
+      function applyTheme(isDark) {
+        const html = document.documentElement;
+        const sunIcon = document.getElementById('icon-sun');
+        const moonIcon = document.getElementById('icon-moon');
+        const themeLabel = document.getElementById('theme-label');
+        if (isDark) {
+          html.classList.add('dark');
+          sunIcon.classList.remove('hidden');
+          moonIcon.classList.add('hidden');
+          if (themeLabel) themeLabel.textContent = 'Day';
+        } else {
+          html.classList.remove('dark');
+          sunIcon.classList.add('hidden');
+          moonIcon.classList.remove('hidden');
+          if (themeLabel) themeLabel.textContent = 'Night';
+        }
+        try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch (e) {}
+      }
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const bgClass = type === 'error' ? 'bg-toon-coral text-white' : 'bg-toon-yellow text-toon-ink';
+        toast.className = `toon-box-sm ${bgClass} px-4 py-2.5 rounded-xl text-xs font-display font-black tracking-wide flex items-center gap-2 transform transition-all duration-200 translate-y-2 opacity-0`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 200);
+        }, 2600);
+      }
+
+      function triggerStarBurst(x, y) {
+        const colors = ['#FF6B6B', '#FDE047', '#7DD3FC', '#86EFAC', '#D8B4FE'];
+        for (let i = 0; i < 10; i++) {
+          const star = document.createElement('div');
+          star.className = 'burst-particle';
+          const angle = (Math.PI * 2 * i) / 10 + (Math.random() * 0.4 - 0.2);
+          const dist = 36 + Math.random() * 38;
+          star.style.left = x + 'px';
+          star.style.top = y + 'px';
+          star.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+          star.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+          const fill = colors[i % colors.length];
+          star.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="${fill}" stroke="#1E1B18" stroke-width="2.5"><path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17l-5.9 3 1.2-6.5-4.8-4.6 6.6-.9L12 2z"/></svg>`;
+          document.body.appendChild(star);
+          setTimeout(() => star.remove(), 700);
+        }
+      }
+
+      function openMobileSheet() {
+        document.getElementById('sidebar-aside').classList.add('mobile-sheet-open');
+        document.getElementById('mobile-sidebar-backdrop').classList.add('is-open');
+      }
+      function closeMobileSheet() {
+        document.getElementById('sidebar-aside').classList.remove('mobile-sheet-open');
+        document.getElementById('mobile-sidebar-backdrop').classList.remove('is-open');
+      }
+
+      function doesScheduleMatchDate(sched, dateISO) {
+        if (sched.visible === false) return false;
+        if (state.scheduleColorFilter !== 'all' && sched.color !== state.scheduleColorFilter) return false;
+        if (sched.startDate && dateISO < sched.startDate) return false;
+        if (sched.endDate && dateISO > sched.endDate) return false;
+        if (Array.isArray(sched.days) && sched.days.length > 0) {
+          return sched.days.includes(parseDateISO(dateISO).getDay());
+        }
+        return true;
+      }
+
+      function getSchedulesForDate(dateISO) {
+        return state.schedules
+          .filter(s => doesScheduleMatchDate(s, dateISO))
+          .sort((a, b) => {
+            if (!a.startTime && !b.startTime) return a.title.localeCompare(b.title);
+            if (!a.startTime) return 1;
+            if (!b.startTime) return -1;
+            return a.startTime.localeCompare(b.startTime);
+          });
+      }
+
+      function formatDaysSummary(daysArr) {
+        if (!Array.isArray(daysArr) || daysArr.length === 0 || daysArr.length === 7) return 'Every day';
+        const sorted = [...daysArr].sort((a, b) => a - b);
+        if (sorted.length === 5 && sorted.join(',') === '1,2,3,4,5') return 'Mon–Fri';
+        if (sorted.length === 2 && sorted.join(',') === '0,6') return 'Weekends';
+        return sorted.map(d => WEEKDAYS_SHORT[d]).join(', ');
+      }
+
+      function formatDateRangeSummary(startDate, endDate) {
+        if (!startDate && !endDate) return 'Ongoing';
+        if (startDate && !endDate) return `From ${startDate}`;
+        if (!startDate && endDate) return `Until ${endDate}`;
+        if (startDate === endDate) return startDate;
+        return `${startDate} → ${endDate}`;
+      }
+
+      function renderAll() {
+        syncModeUI();
+        renderFilterChips();
+        renderScheduleColorFilterBar();
+        updateMobileBottomBarLabel();
+        if (state.mode === 'desk') {
+          renderCalendarGrid();
+          renderStickerPicker();
+          renderSelectedDayAgenda();
+          renderUpcomingSchedule();
+        } else {
+          renderScheduleTimetable();
+          renderMobileScheduleTitleStrip();
+          renderActiveSchedulesForDay();
+          renderAllSchedulesList();
+        }
+      }
+
+      function updateMobileBottomBarLabel() {
+        const lbl = document.getElementById('mobile-selected-label');
+        if (!lbl) return;
+        const d = parseDateISO(state.selectedDate);
+        const shortStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        lbl.textContent = state.mode === 'schedule' ? `${shortStr} · Schedules` : `${shortStr} · Agenda & Stamps`;
+      }
+
+      function syncModeUI() {
+        const isSchedule = state.mode === 'schedule';
+        const modeBtn = document.getElementById('btn-toggle-calendar-mode');
+        const modeLabel = document.getElementById('calendar-mode-label');
+        const iconSchedule = document.getElementById('mode-icon-schedule');
+        const iconDesk = document.getElementById('mode-icon-desk');
+        const deskFilterBar = document.getElementById('desk-filter-bar');
+        const scheduleFilterBar = document.getElementById('schedule-filter-bar');
+        const deskWeekdayHeader = document.getElementById('desk-weekday-header');
+        const calendarGrid = document.getElementById('calendar-grid');
+        const timetableWrapper = document.getElementById('schedule-timetable-wrapper');
+        const deskSidebar = document.getElementById('desk-sidebar');
+        const scheduleSidebar = document.getElementById('schedule-sidebar');
+
+        if (isSchedule) {
+          modeLabel.textContent = isMobileViewport() ? 'Desk' : 'Desk Calendar';
+          iconSchedule.classList.add('hidden');
+          iconDesk.classList.remove('hidden');
+          modeBtn.classList.remove('bg-toon-sky');
+          modeBtn.classList.add('bg-toon-mint');
+          deskFilterBar.classList.add('hidden');
+          scheduleFilterBar.classList.remove('hidden');
+          deskWeekdayHeader.classList.add('hidden');
+          calendarGrid.classList.add('hidden');
+          timetableWrapper.classList.remove('hidden');
+          deskSidebar.classList.add('hidden');
+          scheduleSidebar.classList.remove('hidden');
+          scheduleSidebar.classList.add('flex');
+        } else {
+          modeLabel.textContent = isMobileViewport() ? 'Schedule' : 'Schedule Calendar';
+          iconSchedule.classList.remove('hidden');
+          iconDesk.classList.add('hidden');
+          modeBtn.classList.add('bg-toon-sky');
+          modeBtn.classList.remove('bg-toon-mint');
+          deskFilterBar.classList.remove('hidden');
+          scheduleFilterBar.classList.add('hidden');
+          deskWeekdayHeader.classList.remove('hidden');
+          calendarGrid.classList.remove('hidden');
+          timetableWrapper.classList.add('hidden');
+          deskSidebar.classList.remove('hidden');
+          scheduleSidebar.classList.add('hidden');
+          scheduleSidebar.classList.remove('flex');
+        }
+      }
+
+      function renderFilterChips() {
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+          if (chip.dataset.filter === state.activeFilter) {
+            chip.classList.remove('opacity-75');
+            chip.classList.add('ring-2', 'ring-toon-ink', 'dark:ring-white', 'scale-105');
+          } else {
+            chip.classList.add('opacity-75');
+            chip.classList.remove('ring-2', 'ring-toon-ink', 'dark:ring-white', 'scale-105');
+          }
+        });
+      }
+
+      function renderScheduleColorFilterBar() {
+        const container = document.getElementById('schedule-color-chips');
+        container.innerHTML = '';
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = `toon-btn px-2.5 py-1 rounded-full text-[11px] font-display font-black ${
+          state.scheduleColorFilter === 'all'
+            ? 'bg-toon-ink text-white dark:bg-toon-yellow dark:text-toon-ink ring-2 ring-toon-ink'
+            : 'bg-white dark:bg-night-card text-toon-ink dark:text-night-ink opacity-80 hover:opacity-100'
+        }`;
+        allBtn.textContent = isMobileViewport() ? 'All' : 'All Colors';
+        allBtn.addEventListener('click', () => { state.scheduleColorFilter = 'all'; renderAll(); });
+        container.appendChild(allBtn);
+
+        Object.entries(SCHEDULE_COLORS).forEach(([key, col]) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.title = col.label;
+          btn.className = `toon-btn w-6 h-6 rounded-full ${col.bg} ${
+            state.scheduleColorFilter === key ? 'ring-2 ring-offset-1 ring-toon-ink dark:ring-white scale-110' : 'opacity-85 hover:opacity-100'
+          }`;
+          btn.addEventListener('click', () => {
+            state.scheduleColorFilter = state.scheduleColorFilter === key ? 'all' : key;
+            renderAll();
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function getFilteredEvents() {
+        if (state.activeFilter === 'all') return state.events;
+        return state.events.filter(evt => evt.category === state.activeFilter);
+      }
+
+      /* ==========================================================================
+         Full Working Implementations: createDayCell & renderStickerPicker
+         ========================================================================== */
+      function createDayCell(dayNum, dateISO, isCurrentMonth, dayEvents) {
+        const isToday = dateISO === todayISO;
+        const isSelected = dateISO === state.selectedDate;
+        const stickerId = state.stickers[dateISO];
+        const stickerObj = STICKERS.find(s => s.id === stickerId);
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = `desk-day-cell ${
+          isCurrentMonth
+            ? 'bg-toon-card dark:bg-night-card'
+            : 'bg-toon-cream/40 dark:bg-night-bg/60'
+        } ${isSelected ? 'is-selected' : ''}`;
+
+        // Top Row: Day Number + Mood/Status Stamp Badge
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-center justify-between gap-1 w-full';
+
+        const numEl = document.createElement('span');
+        numEl.className = `desk-day-num inline-flex items-center justify-center w-7 h-7 rounded-lg font-display text-xs font-black tabular-nums ${
+          isToday
+            ? 'bg-toon-coral text-white border-2 border-toon-ink shadow-[1.5px_1.5px_0px_#1E1B18] -rotate-3'
+            : 'text-toon-ink dark:text-night-ink'
+        }`;
+        numEl.textContent = dayNum;
+        topRow.appendChild(numEl);
+
+        if (stickerObj) {
+          const stampEl = document.createElement('span');
+          stampEl.className = `desk-stamp-badge animate-stamp inline-flex items-center justify-center w-6 h-6 rounded-full border-2 border-toon-ink shadow-[1.5px_1.5px_0px_#1E1B18] ${stickerObj.bg} shrink-0`;
+          stampEl.title = stickerObj.label;
+          stampEl.innerHTML = stickerObj.svg.replace('w-5 h-5', 'w-3.5 h-3.5');
+          topRow.appendChild(stampEl);
+        }
+
+        cell.appendChild(topRow);
+
+        // Events List (Full wrapping titles inside Desk Calendar pills)
+        if (dayEvents.length > 0) {
+          const pillsWrap = document.createElement('div');
+          pillsWrap.className = 'flex flex-col gap-0.5 mt-1 w-full';
+          const maxVisible = isMobileViewport() ? 2 : 3;
+          dayEvents.slice(0, maxVisible).forEach(ev => {
+            const cat = CATEGORIES[ev.category] || CATEGORIES.personal;
+            const pill = document.createElement('div');
+            pill.className = `border-[1.5px] border-toon-ink ${cat.bg} text-toon-ink font-display font-bold text-center ${ev.completed ? 'comic-strike opacity-55' : ''}`;
+            pill.style.fontSize = isMobileViewport() ? '8px' : '9.5px';
+            pill.style.lineHeight = '1.15';
+            pill.style.whiteSpace = 'normal';
+            pill.style.wordBreak = 'break-word';
+            pill.style.borderRadius = '6px';
+            pill.style.padding = '2px 3px';
+            pill.textContent = ev.title;
+            pill.title = ev.title;
+            pillsWrap.appendChild(pill);
+          });
+          if (dayEvents.length > maxVisible) {
+            const moreEl = document.createElement('span');
+            moreEl.className = 'font-display font-black text-toon-muted dark:text-night-muted pl-0.5';
+            moreEl.style.fontSize = isMobileViewport() ? '7.5px' : '9px';
+            moreEl.style.lineHeight = '1.1';
+            moreEl.textContent = `+${dayEvents.length - maxVisible} more`;
+            pillsWrap.appendChild(moreEl);
+          }
+          cell.appendChild(pillsWrap);
+        }
+
+        cell.addEventListener('click', () => {
+          state.selectedDate = dateISO;
+          const d = parseDateISO(dateISO);
+          state.currentYear = d.getFullYear();
+          state.currentMonth = d.getMonth();
+          renderAll();
+          if (isMobileViewport()) {
+            openMobileSheet();
+          }
+        });
+
+        return cell;
+      }
+
+      function renderStickerPicker() {
+        const container = document.getElementById('sticker-picker');
+        const clearBtn = document.getElementById('btn-clear-sticker');
+        if (!container) return;
+
+        const activeStickerId = state.stickers[state.selectedDate] || null;
+        if (clearBtn) {
+          if (activeStickerId) clearBtn.classList.remove('hidden');
+          else clearBtn.classList.add('hidden');
+        }
+
+        container.innerHTML = '';
+        STICKERS.forEach(sticker => {
+          const isActive = activeStickerId === sticker.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.title = sticker.label;
+          btn.className = `toon-btn flex items-center justify-center p-1.5 rounded-xl ${sticker.bg} ${
+            isActive ? 'ring-2 ring-toon-ink dark:ring-white scale-105' : 'opacity-80 hover:opacity-100'
+          }`;
+          btn.innerHTML = sticker.svg;
+
+          btn.addEventListener('click', (e) => {
+            if (state.stickers[state.selectedDate] === sticker.id) {
+              delete state.stickers[state.selectedDate];
+              showToast('Status stamp removed.');
+            } else {
+              state.stickers[state.selectedDate] = sticker.id;
+              const rect = btn.getBoundingClientRect();
+              triggerStarBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+              showToast(`Stamped: ${sticker.label}`);
+            }
+            saveStickers();
+            renderCalendarGrid();
+            renderStickerPicker();
+          });
+
+          container.appendChild(btn);
+        });
+      }
+
+      function renderCalendarGrid() {
+        const gridEl = document.getElementById('calendar-grid');
+        const monthYearEl = document.getElementById('current-month-year');
+        const quarterEl = document.getElementById('month-quarter-label');
+
+        const firstDayOfMonth = new Date(state.currentYear, state.currentMonth, 1);
+        const lastDayOfMonth = new Date(state.currentYear, state.currentMonth + 1, 0);
+        const startWeekday = firstDayOfMonth.getDay();
+        const totalDaysInMonth = lastDayOfMonth.getDate();
+
+        monthYearEl.textContent = firstDayOfMonth.toLocaleDateString('en-US', {
+          month: isMobileViewport() ? 'short' : 'long',
+          year: 'numeric'
+        });
+        quarterEl.textContent = `Q${Math.floor(state.currentMonth / 3) + 1}`;
+
+        const visibleEvents = getFilteredEvents();
+        const eventsByDate = {};
+        for (const evt of visibleEvents) {
+          if (!eventsByDate[evt.date]) eventsByDate[evt.date] = [];
+          eventsByDate[evt.date].push(evt);
+        }
+        for (const dateKey in eventsByDate) {
+          eventsByDate[dateKey].sort(sortEventsByTime);
+        }
+
+        gridEl.innerHTML = '';
+
+        const prevMonthLastDay = new Date(state.currentYear, state.currentMonth, 0).getDate();
+        for (let i = startWeekday - 1; i >= 0; i--) {
+          const dayNum = prevMonthLastDay - i;
+          const dateISO = formatDateISO(new Date(state.currentYear, state.currentMonth - 1, dayNum));
+          gridEl.appendChild(createDayCell(dayNum, dateISO, false, eventsByDate[dateISO] || []));
+        }
+
+        for (let day = 1; day <= totalDaysInMonth; day++) {
+          const dateISO = formatDateISO(new Date(state.currentYear, state.currentMonth, day));
+          gridEl.appendChild(createDayCell(day, dateISO, true, eventsByDate[dateISO] || []));
+        }
+
+        const totalCells = startWeekday + totalDaysInMonth;
+        const remainder = totalCells % 7;
+        if (remainder !== 0) {
+          const daysToAdd = 7 - remainder;
+          for (let day = 1; day <= daysToAdd; day++) {
+            const dateISO = formatDateISO(new Date(state.currentYear, state.currentMonth + 1, day));
+            gridEl.appendChild(createDayCell(day, dateISO, false, eventsByDate[dateISO] || []));
+          }
+        }
+      }
+
+      /* --- Schedule Weekly Timetable --- */
+      function getWeekDates(anchorISO) {
+        const anchor = parseDateISO(anchorISO);
+        const startOfWeek = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() - anchor.getDay());
+        const dates = [];
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(startOfWeek.getFullYear(), startOfWeek.getMonth(), startOfWeek.getDate() + i);
+          dates.push({ dateObj: d, iso: formatDateISO(d), dayIndex: i, dayName: WEEKDAYS_SHORT[i], dayNum: d.getDate() });
+        }
+        return dates;
+      }
+
+      function timeToMinutes(timeStr) {
+        if (!timeStr) return null;
+        const [h, m] = timeStr.split(':').map(Number);
+        if (Number.isNaN(h) || Number.isNaN(m)) return null;
+        return h * 60 + m;
+      }
+
+      function formatHourLabel(hour24) {
+        const ampm = hour24 >= 12 ? 'PM' : 'AM';
+        const h = hour24 % 12 || 12;
+        return isMobileViewport() ? `${h}${ampm}` : `${h}:00 ${ampm}`;
+      }
+
+      function renderScheduleTimetable() {
+        const innerEl = document.getElementById('schedule-timetable-inner');
+        const monthYearEl = document.getElementById('current-month-year');
+        const quarterEl = document.getElementById('month-quarter-label');
+
+        const weekDates = getWeekDates(state.selectedDate);
+        const firstDay = weekDates[0].dateObj;
+        const lastDay = weekDates[6].dateObj;
+
+        const firstMonthShort = firstDay.toLocaleDateString('en-US', { month: 'short' });
+        const lastMonthShort = lastDay.toLocaleDateString('en-US', { month: 'short' });
+        monthYearEl.textContent = firstDay.getMonth() === lastDay.getMonth()
+          ? `${firstMonthShort} ${firstDay.getDate()}–${lastDay.getDate()}`
+          : `${firstMonthShort} ${firstDay.getDate()}–${lastMonthShort} ${lastDay.getDate()}`;
+        quarterEl.textContent = `Q${Math.floor(firstDay.getMonth() / 3) + 1}`;
+
+        const totalHours = TIMETABLE_END_HOUR - TIMETABLE_START_HOUR + 1;
+        const hourHeightPx = getHourHeightPx();
+        const bodyHeightPx = totalHours * hourHeightPx;
+        const minTotalMinutes = TIMETABLE_START_HOUR * 60;
+        const maxTotalMinutes = (TIMETABLE_END_HOUR + 1) * 60;
+
+        innerEl.innerHTML = '';
+
+        const headerRow = document.createElement('div');
+        headerRow.className = 'grid grid-cols-[64px_repeat(7,minmax(0,1fr))] border-b-[2.5px] border-toon-ink dark:border-night-ink bg-toon-bg dark:bg-night-bg shrink-0';
+
+        const timeHeader = document.createElement('div');
+        timeHeader.className = 'flex items-center justify-center py-1.5 px-1 border-r-[2px] border-toon-ink dark:border-night-ink bg-toon-cream dark:bg-night-subtle font-display text-[10px] font-black uppercase tracking-wider text-toon-ink dark:text-night-ink';
+        timeHeader.textContent = 'TIME';
+        headerRow.appendChild(timeHeader);
+
+        weekDates.forEach(wd => {
+          const isToday = wd.iso === todayISO;
+          const isSelected = wd.iso === state.selectedDate;
+          const colBtn = document.createElement('button');
+          colBtn.type = 'button';
+          colBtn.className = `py-1.5 px-0.5 flex flex-col items-center justify-center border-r-[2px] last:border-r-0 border-toon-ink dark:border-night-ink transition-colors ${
+            isSelected ? 'bg-toon-yellow/60 dark:bg-night-subtle' : 'hover:bg-toon-yellow/25 dark:hover:bg-night-subtle/50'
+          }`;
+          const dayLabelColor = wd.dayIndex === 0 ? 'text-toon-coral' : wd.dayIndex === 6 ? 'text-sky-600 dark:text-toon-sky' : 'text-toon-ink dark:text-night-ink';
+          colBtn.innerHTML = `
+            <span class="text-[10px] font-display font-black uppercase tracking-wider ${dayLabelColor}">${wd.dayName}</span>
+            <span class="mt-0.5 inline-flex items-center justify-center w-6 h-6 rounded-lg font-display text-xs font-black tabular-nums ${
+              isToday ? 'bg-toon-coral text-white border-2 border-toon-ink shadow-[1.5px_1.5px_0px_#1E1B18] -rotate-3'
+                : isSelected ? 'bg-toon-yellow text-toon-ink border-2 border-toon-ink shadow-[1.5px_1.5px_0px_#1E1B18]'
+                : 'text-toon-ink dark:text-night-ink'
+            }">${wd.dayNum}</span>
+          `;
+          colBtn.addEventListener('click', () => {
+            state.selectedDate = wd.iso;
+            state.currentYear = wd.dateObj.getFullYear();
+            state.currentMonth = wd.dateObj.getMonth();
+            renderAll();
+          });
+          headerRow.appendChild(colBtn);
+        });
+        innerEl.appendChild(headerRow);
+
+        const bodyGrid = document.createElement('div');
+        bodyGrid.className = 'grid grid-cols-[64px_repeat(7,minmax(0,1fr))] relative flex-1 min-h-0';
+
+        const timeCol = document.createElement('div');
+        timeCol.className = 'border-r-[2px] border-toon-ink dark:border-night-ink bg-toon-cream/90 dark:bg-night-subtle/95 flex flex-col';
+        if (!isMobileViewport()) timeCol.style.height = `${bodyHeightPx}px`;
+
+        for (let h = TIMETABLE_START_HOUR; h <= TIMETABLE_END_HOUR; h++) {
+          const tick = document.createElement('div');
+          tick.className = 'flex items-center justify-end px-1 border-b border-toon-ink/25 dark:border-night-ink/40 font-mono text-[8px] font-bold tabular-nums text-right text-toon-muted dark:text-night-muted leading-none flex-1';
+          if (!isMobileViewport()) tick.style.height = `${hourHeightPx}px`;
+          tick.textContent = formatHourLabel(h);
+          timeCol.appendChild(tick);
+        }
+        bodyGrid.appendChild(timeCol);
+
+        weekDates.forEach(wd => {
+          const isSelected = wd.iso === state.selectedDate;
+          const dayCol = document.createElement('div');
+          dayCol.className = `relative border-r-[2px] last:border-r-0 border-toon-ink dark:border-night-ink flex flex-col ${
+            isSelected ? 'bg-toon-yellow/15 dark:bg-night-subtle/35' : 'bg-toon-card dark:bg-night-card'
+          }`;
+          if (!isMobileViewport()) dayCol.style.height = `${bodyHeightPx}px`;
+
+          for (let h = TIMETABLE_START_HOUR; h <= TIMETABLE_END_HOUR; h++) {
+            const slot = document.createElement('button');
+            slot.type = 'button';
+            slot.className = 'w-full block border-b border-toon-ink/20 dark:border-night-ink/40 hover:bg-toon-sky/20 dark:hover:bg-night-subtle/60 transition-colors focus:outline-none flex-1';
+            if (!isMobileViewport()) slot.style.height = `${hourHeightPx}px`;
+            slot.title = `Add schedule on ${wd.dayName} at ${formatHourLabel(h)}`;
+            slot.addEventListener('click', () => {
+              state.selectedDate = wd.iso;
+              openAddScheduleModal(`${String(h).padStart(2, '0')}:00`, `${String(Math.min(h + 1, 23)).padStart(2, '0')}:00`, wd.iso);
+            });
+            dayCol.appendChild(slot);
+          }
+
+          const timedSchedules = getSchedulesForDate(wd.iso).filter(s => s.startTime || s.endTime);
+          const totalMinutesSpan = maxTotalMinutes - minTotalMinutes;
+
+          timedSchedules.forEach(sched => {
+            let startMin = timeToMinutes(sched.startTime);
+            let endMin = timeToMinutes(sched.endTime);
+            if (startMin === null && endMin !== null) startMin = Math.max(minTotalMinutes, endMin - 60);
+            if (endMin === null && startMin !== null) endMin = Math.min(maxTotalMinutes, startMin + 60);
+            if (startMin === null || endMin === null) return;
+
+            const clampedStart = Math.max(minTotalMinutes, Math.min(maxTotalMinutes - 15, startMin));
+            const clampedEnd = Math.max(clampedStart + 30, Math.min(maxTotalMinutes, endMin));
+            const col = SCHEDULE_COLORS[sched.color] || SCHEDULE_COLORS.coral;
+            const timeLabel = sched.startTime && sched.endTime
+              ? `${formatTime12h(sched.startTime)} – ${formatTime12h(sched.endTime)}`
+              : sched.startTime ? formatTime12h(sched.startTime) : `Until ${formatTime12h(sched.endTime)}`;
+
+            const block = document.createElement('button');
+            block.type = 'button';
+            block.className = `absolute left-0.5 right-0.5 z-10 rounded-lg px-1 py-0 text-center overflow-hidden border-[1.5px] border-toon-ink shadow-[1.5px_1.5px_0px_#1E1B18] ${col.bg} ${col.text} hover:scale-[1.02] hover:z-20 transition-transform flex flex-col items-center justify-center`;
+            block.style.color = col.textHex;
+            block.style.lineHeight = '1.05';
+
+            if (isMobileViewport()) {
+              const topPct = ((clampedStart - minTotalMinutes) / totalMinutesSpan) * 100;
+              const heightPct = Math.max(4.5, ((clampedEnd - clampedStart) / totalMinutesSpan) * 100);
+              block.style.top = `${topPct}%`;
+              block.style.height = `${heightPct}%`;
+              block.style.padding = '1px 2px';
+              block.innerHTML = `<span class="font-display font-black" style="display:block;width:100%;font-size:7.5px;line-height:1.05;color:${col.textHex};white-space:normal;word-break:break-word;">${escapeHTML(sched.title)}</span>`;
+            } else {
+              const topPx = ((clampedStart - minTotalMinutes) / 60) * hourHeightPx;
+              const heightPx = Math.max(22, ((clampedEnd - clampedStart) / 60) * hourHeightPx - 2);
+              block.style.top = `${topPx + 1}px`;
+              block.style.height = `${heightPx}px`;
+              block.innerHTML = `
+                <span class="font-display font-black" style="display:block;width:100%;font-size:10px;line-height:1.05;color:${col.textHex};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHTML(sched.title)}</span>
+                ${heightPx >= 26 ? `<span class="font-mono text-[8px] font-bold opacity-90" style="display:block;width:100%;line-height:1.05;color:${col.textHex};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${timeLabel}</span>` : ''}
+              `;
+            }
+
+            block.title = `${sched.title} (${timeLabel})`;
+            block.addEventListener('click', (e) => {
+              e.stopPropagation();
+              state.selectedDate = wd.iso;
+              renderMobileScheduleTitleStrip();
+              openEditScheduleModal(sched.id);
+            });
+            dayCol.appendChild(block);
+          });
+
+          bodyGrid.appendChild(dayCol);
+        });
+
+        innerEl.appendChild(bodyGrid);
+      }
+
+      function renderMobileScheduleTitleStrip() {
+        const stripEl = document.getElementById('mobile-schedule-title-strip');
+        if (!stripEl) return;
+        if (!isMobileViewport() || state.mode !== 'schedule') {
+          stripEl.classList.add('hidden');
+          stripEl.innerHTML = '';
+          return;
+        }
+        stripEl.classList.remove('hidden');
+        const daySchedules = getSchedulesForDate(state.selectedDate);
+        const selectedObj = parseDateISO(state.selectedDate);
+        const dayLabel = selectedObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+        if (daySchedules.length === 0) {
+          stripEl.innerHTML = `<div class="flex items-center justify-between gap-2"><span class="text-[9px] font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink">${dayLabel}</span><span class="text-[9.5px] font-bold text-toon-muted dark:text-night-muted">No schedule for this day</span></div>`;
+          return;
+        }
+        stripEl.innerHTML = `
+          <div class="flex flex-wrap items-center gap-1.5" style="width:100%;">
+            <span class="text-[9px] font-display font-black uppercase tracking-wider text-toon-ink dark:text-night-ink shrink-0">${dayLabel}:</span>
+            ${daySchedules.map(sched => {
+              const col = SCHEDULE_COLORS[sched.color] || SCHEDULE_COLORS.coral;
+              const timeText = sched.startTime && sched.endTime ? `${formatTime12h(sched.startTime)}–${formatTime12h(sched.endTime)}` : sched.startTime ? formatTime12h(sched.startTime) : sched.endTime ? `Until ${formatTime12h(sched.endTime)}` : 'All-day';
+              return `<button type="button" data-strip-sched-id="${sched.id}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border-[1.5px] border-toon-ink shadow-[1.5px_1.5px_0px_#1E1B18] ${col.bg} text-left" style="color:${col.textHex};"><span class="font-display font-black" style="font-size:9.5px;line-height:1.15;color:${col.textHex};">${escapeHTML(sched.title)}</span><span class="font-mono font-bold opacity-90 shrink-0" style="font-size:8.5px;line-height:1.15;color:${col.textHex};">(${timeText})</span></button>`;
+            }).join('')}
+          </div>
+        `;
+        stripEl.querySelectorAll('button[data-strip-sched-id]').forEach(btn => {
+          btn.addEventListener('click', () => openEditScheduleModal(btn.dataset.stripSchedId));
+        });
+      }
+
+      function renderSelectedDayAgenda() {
+        const kickerEl = document.getElementById('selected-day-kicker');
+        const headingEl = document.getElementById('selected-date-heading');
+        const listEl = document.getElementById('day-items-list');
+
+        const selectedObj = parseDateISO(state.selectedDate);
+        const weekdayStr = selectedObj.toLocaleDateString('en-US', { weekday: 'long' });
+        kickerEl.textContent = state.selectedDate === todayISO ? `Today · ${weekdayStr}` : weekdayStr;
+        headingEl.textContent = selectedObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+        const dayEvents = getFilteredEvents().filter(evt => evt.date === state.selectedDate).sort(sortEventsByTime);
+        listEl.innerHTML = '';
+
+        if (dayEvents.length === 0) {
+          listEl.innerHTML = `
+            <div class="py-8 px-4 border-[2.5px] border-dashed border-toon-ink/40 dark:border-night-ink/40 rounded-2xl bg-toon-bg/70 dark:bg-night-bg/40 text-center">
+              <div class="w-9 h-9 mx-auto mb-2 rounded-xl bg-toon-yellow border-2 border-toon-ink shadow-[2px_2px_0px_#1E1B18] flex items-center justify-center text-toon-ink">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <p class="font-display font-black text-sm text-toon-ink dark:text-night-ink">No Scheduled Items</p>
+              <p class="text-xs font-bold text-toon-muted dark:text-night-muted mt-1">Click "+ Add Entry" above to schedule a task or event.</p>
+            </div>
+          `;
+          return;
+        }
+
+        dayEvents.forEach(evt => {
+          const cat = CATEGORIES[evt.category] || CATEGORIES.personal;
+          const card = document.createElement('div');
+          card.className = `toon-box-sm p-3.5 rounded-2xl transition-all duration-150 ${evt.completed ? 'bg-toon-cream/60 dark:bg-night-bg/60 opacity-75' : cat.cardAccent}`;
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <button type="button" data-action="toggle" data-id="${evt.id}" class="mt-0.5 w-5 h-5 rounded-md border-2 border-toon-ink flex items-center justify-center shrink-0 transition-transform active:scale-90 shadow-[1.5px_1.5px_0px_#1E1B18] ${evt.completed ? 'bg-toon-mint text-toon-ink' : 'bg-white dark:bg-night-card hover:bg-toon-yellow'}">
+                  ${evt.completed ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                </button>
+                <div class="min-w-0">
+                  <h4 class="text-sm font-display font-bold text-toon-ink dark:text-night-ink break-words leading-snug ${evt.completed ? 'comic-strike text-toon-muted dark:text-night-muted' : ''}">${escapeHTML(evt.title)}</h4>
+                  <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-display ${cat.pill}">${cat.iconSvg}<span>${cat.short}</span></span>
+                    ${evt.time ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white dark:bg-night-card border border-toon-ink text-[11px] font-mono font-bold tabular-nums text-toon-ink dark:text-night-ink">${formatTime12h(evt.time)}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-action="edit" data-id="${evt.id}" class="toon-btn p-1.5 rounded-lg bg-toon-yellow text-toon-ink" title="Edit Entry">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                </button>
+                <button type="button" data-action="delete" data-id="${evt.id}" class="toon-btn p-1.5 rounded-lg bg-toon-coral text-white" title="Delete Entry">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+              </div>
+            </div>
+            ${evt.notes ? `<p class="mt-2.5 pt-2 border-t-2 border-dashed border-toon-ink/25 dark:border-night-ink/25 text-xs font-medium text-toon-muted dark:text-night-muted whitespace-pre-line break-words leading-relaxed">${escapeHTML(evt.notes)}</p>` : ''}
+          `;
+          listEl.appendChild(card);
+        });
+      }
+
+      function renderUpcomingSchedule() {
+        const listEl = document.getElementById('upcoming-items-list');
+        const countEl = document.getElementById('upcoming-count');
+        const upcoming = getFilteredEvents().filter(evt => evt.date >= todayISO && !evt.completed).sort((a, b) => a.date !== b.date ? a.date.localeCompare(b.date) : sortEventsByTime(a, b));
+        countEl.textContent = upcoming.length;
+        listEl.innerHTML = '';
+
+        if (upcoming.length === 0) {
+          listEl.innerHTML = '<p class="text-xs font-display font-bold text-toon-muted dark:text-night-muted text-center py-7 px-4">All caught up. No upcoming pending items.</p>';
+          return;
+        }
+
+        upcoming.slice(0, 8).forEach(evt => {
+          const cat = CATEGORIES[evt.category] || CATEGORIES.personal;
+          const dateObj = parseDateISO(evt.date);
+          const shortDate = evt.date === todayISO ? 'TODAY' : dateObj.toLocaleDateString('en-US', { month: 'short', day: '2-digit' }).toUpperCase();
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = 'w-full text-left px-5 py-3 hover:bg-toon-yellow/35 dark:hover:bg-night-subtle/70 transition-colors flex items-center justify-between gap-3 group';
+          row.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-7 h-7 rounded-lg ${cat.bg} text-toon-ink border-2 border-toon-ink shadow-[1.5px_1.5px_0px_#1E1B18] flex items-center justify-center shrink-0">${cat.iconSvg}</span>
+              <div class="min-w-0">
+                <p class="text-xs sm:text-sm font-display font-bold text-toon-ink dark:text-night-ink truncate">${escapeHTML(evt.title)}</p>
+                <p class="text-[11px] font-mono font-bold tabular-nums text-toon-muted dark:text-night-muted mt-0.5">${shortDate}${evt.time ? ' · ' + formatTime12h(evt.time) : ''}</p>
+              </div>
+            </div>
+            <span class="text-sm font-display font-black text-toon-coral group-hover:translate-x-1 transition-transform shrink-0">&rarr;</span>
+          `;
+          row.addEventListener('click', () => {
+            state.selectedDate = evt.date;
+            const d = parseDateISO(evt.date);
+            state.currentYear = d.getFullYear();
+            state.currentMonth = d.getMonth();
+            renderAll();
+          });
+          listEl.appendChild(row);
+        });
+      }
+
+      function renderActiveSchedulesForDay() {
+        const kickerEl = document.getElementById('schedule-day-kicker');
+        const headingEl = document.getElementById('schedule-date-heading');
+        const listEl = document.getElementById('active-schedules-list');
+        const selectedObj = parseDateISO(state.selectedDate);
+        const weekdayStr = selectedObj.toLocaleDateString('en-US', { weekday: 'long' });
+        kickerEl.textContent = state.selectedDate === todayISO ? `Today · ${weekdayStr}` : weekdayStr;
+        headingEl.textContent = selectedObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+        const daySchedules = getSchedulesForDate(state.selectedDate);
+        listEl.innerHTML = '';
+
+        if (daySchedules.length === 0) {
+          listEl.innerHTML = `
+            <div class="py-8 px-4 border-[2.5px] border-dashed border-toon-ink/40 dark:border-night-ink/40 rounded-2xl bg-toon-bg/70 dark:bg-night-bg/40 text-center">
+              <p class="font-display font-black text-sm text-toon-ink dark:text-night-ink">No Active Schedules</p>
+              <p class="text-xs font-bold text-toon-muted dark:text-night-muted mt-1">Click "+ Add" or any time slot on the timetable.</p>
+            </div>
+          `;
+          return;
+        }
+
+        daySchedules.forEach(sched => {
+          const col = SCHEDULE_COLORS[sched.color] || SCHEDULE_COLORS.coral;
+          const timeRange = sched.startTime && sched.endTime ? `${formatTime12h(sched.startTime)} – ${formatTime12h(sched.endTime)}` : sched.startTime ? `Starts ${formatTime12h(sched.startTime)}` : sched.endTime ? `Ends ${formatTime12h(sched.endTime)}` : 'All-day';
+          const card = document.createElement('div');
+          card.className = `toon-box-sm p-3.5 rounded-2xl ${col.cardBg}`;
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <span class="mt-0.5 w-4 h-4 rounded-full border-2 border-toon-ink shrink-0 ${col.bg}"></span>
+                <div class="min-w-0">
+                  <h4 class="text-sm font-display font-black text-toon-ink dark:text-night-ink break-words leading-snug">${escapeHTML(sched.title)}</h4>
+                  <p class="text-[11px] font-mono font-bold tabular-nums text-toon-muted dark:text-night-muted mt-1">${timeRange}</p>
+                  <p class="text-[10px] font-display font-bold text-toon-ink/75 dark:text-night-muted mt-0.5">${formatDaysSummary(sched.days)}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-sched-action="edit" data-id="${sched.id}" class="toon-btn p-1.5 rounded-lg bg-toon-yellow text-toon-ink" title="Edit Schedule">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                </button>
+                <button type="button" data-sched-action="delete" data-id="${sched.id}" class="toon-btn p-1.5 rounded-lg bg-toon-coral text-white" title="Delete Schedule">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+              </div>
+            </div>
+            ${sched.notes ? `<p class="mt-2 pt-2 border-t-2 border-dashed border-toon-ink/25 dark:border-night-ink/25 text-xs font-medium text-toon-muted dark:text-night-muted whitespace-pre-line break-words">${escapeHTML(sched.notes)}</p>` : ''}
+          `;
+          listEl.appendChild(card);
+        });
+      }
+
+      function renderAllSchedulesList() {
+        const listEl = document.getElementById('all-schedules-list');
+        const countEl = document.getElementById('total-schedules-count');
+        countEl.textContent = state.schedules.length;
+        listEl.innerHTML = '';
+
+        if (state.schedules.length === 0) {
+          listEl.innerHTML = '<p class="text-xs font-display font-bold text-toon-muted dark:text-night-muted text-center py-5 px-2">No recurring schedules yet.</p>';
+          return;
+        }
+
+        state.schedules.forEach(sched => {
+          const col = SCHEDULE_COLORS[sched.color] || SCHEDULE_COLORS.coral;
+          const isVisible = sched.visible !== false;
+          const timeRange = sched.startTime && sched.endTime ? `${formatTime12h(sched.startTime)} – ${formatTime12h(sched.endTime)}` : sched.startTime ? formatTime12h(sched.startTime) : sched.endTime ? `Until ${formatTime12h(sched.endTime)}` : 'All-day';
+          const row = document.createElement('div');
+          row.className = `toon-box-sm p-2.5 rounded-xl bg-white dark:bg-night-subtle flex items-center justify-between gap-2 ${isVisible ? '' : 'opacity-55'}`;
+          row.innerHTML = `
+            <div class="flex items-center gap-2 min-w-0">
+              <button type="button" data-sched-action="toggle-vis" data-id="${sched.id}" class="w-5 h-5 rounded-md border-2 border-toon-ink ${isVisible ? col.bg : 'bg-white dark:bg-night-card'} flex items-center justify-center shrink-0">
+                ${isVisible ? '<svg class="w-3 h-3 text-toon-ink" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+              </button>
+              <div class="min-w-0">
+                <p class="text-xs font-display font-black text-toon-ink dark:text-night-ink truncate">${escapeHTML(sched.title)}</p>
+                <p class="text-[10px] font-mono font-bold text-toon-muted dark:text-night-muted truncate">${timeRange} · ${formatDaysSummary(sched.days)}</p>
+                <p class="text-[10px] font-mono text-toon-muted/80 dark:text-night-muted/70 truncate">${formatDateRangeSummary(sched.startDate, sched.endDate)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-sched-action="edit" data-id="${sched.id}" class="p-1 rounded-md hover:bg-toon-yellow/60 text-toon-ink dark:text-night-ink">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+              </button>
+              <button type="button" data-sched-action="delete" data-id="${sched.id}" class="p-1 rounded-md hover:bg-toon-coral hover:text-white text-toon-coral">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+              </button>
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+      }
+
+      function sortEventsByTime(a, b) {
+        if (!a.time && !b.time) return 0;
+        if (!a.time) return 1;
+        if (!b.time) return -1;
+        return a.time.localeCompare(b.time);
+      }
+
+      function formatTime12h(time24) {
+        if (!time24) return '';
+        const [hStr, mStr] = time24.split(':');
+        let h = parseInt(hStr, 10);
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${h}:${mStr} ${ampm}`;
+      }
+
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      const eventModal = document.getElementById('event-modal');
+      const eventForm = document.getElementById('event-form');
+      const scheduleModal = document.getElementById('schedule-modal');
+      const scheduleForm = document.getElementById('schedule-form');
+      const deleteModal = document.getElementById('delete-modal');
+
+      function openAddModal() {
+        document.getElementById('modal-title').textContent = 'New Calendar Entry';
+        document.getElementById('event-id').value = '';
+        document.getElementById('event-date').value = state.selectedDate;
+        document.getElementById('event-title').value = '';
+        document.getElementById('event-time').value = '';
+        document.getElementById('event-category').value = state.activeFilter !== 'all' ? state.activeFilter : 'study';
+        document.getElementById('event-notes').value = '';
+        document.getElementById('event-completed').checked = false;
+        eventModal.classList.remove('hidden');
+        eventModal.classList.add('flex');
+        setTimeout(() => document.getElementById('event-title').focus(), 50);
+      }
+
+      function openEditModal(id) {
+        const evt = state.events.find(e => e.id === id);
+        if (!evt) return;
+        document.getElementById('modal-title').textContent = 'Edit Calendar Entry';
+        document.getElementById('event-id').value = evt.id;
+        document.getElementById('event-date').value = evt.date;
+        document.getElementById('event-title').value = evt.title;
+        document.getElementById('event-time').value = evt.time || '';
+        document.getElementById('event-category').value = evt.category || 'personal';
+        document.getElementById('event-notes').value = evt.notes || '';
+        document.getElementById('event-completed').checked = Boolean(evt.completed);
+        eventModal.classList.remove('hidden');
+        eventModal.classList.add('flex');
+      }
+
+      function closeEventModal() {
+        eventModal.classList.add('hidden');
+        eventModal.classList.remove('flex');
+      }
+
+      function renderScheduleColorPicker(selectedKey) {
+        const picker = document.getElementById('schedule-color-picker');
+        document.getElementById('schedule-color').value = selectedKey;
+        picker.innerHTML = '';
+        Object.entries(SCHEDULE_COLORS).forEach(([key, col]) => {
+          const isSelected = key === selectedKey;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.title = col.label;
+          btn.className = `toon-btn h-8 rounded-xl ${col.bg} flex items-center justify-center ${isSelected ? 'ring-2 ring-offset-1 ring-toon-ink dark:ring-white scale-105' : 'opacity-85 hover:opacity-100'}`;
+          if (isSelected) btn.innerHTML = `<svg class="w-4 h-4 ${col.text}" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+          btn.addEventListener('click', () => renderScheduleColorPicker(key));
+          picker.appendChild(btn);
+        });
+      }
+
+      function renderScheduleDaysPicker() {
+        const picker = document.getElementById('schedule-days-picker');
+        picker.innerHTML = '';
+        WEEKDAYS_SHORT.forEach((label, idx) => {
+          const isActive = state.modalSelectedDays.includes(idx);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `toon-btn py-1.5 rounded-xl text-xs font-display font-black ${isActive ? 'bg-toon-coral text-white' : 'bg-white dark:bg-night-bg text-toon-ink dark:text-night-ink opacity-80 hover:opacity-100'}`;
+          btn.textContent = label;
+          btn.addEventListener('click', () => {
+            state.modalSelectedDays = state.modalSelectedDays.includes(idx)
+              ? state.modalSelectedDays.filter(d => d !== idx)
+              : [...state.modalSelectedDays, idx].sort((a, b) => a - b);
+            renderScheduleDaysPicker();
+          });
+          picker.appendChild(btn);
+        });
+      }
+
+      function openAddScheduleModal(prefillStart = '', prefillEnd = '', prefillDate = '') {
+        document.getElementById('schedule-modal-title').textContent = 'New Recurring Schedule';
+        document.getElementById('schedule-id').value = '';
+        document.getElementById('schedule-title').value = '';
+        document.getElementById('schedule-start-time').value = prefillStart;
+        document.getElementById('schedule-end-time').value = prefillEnd;
+        const targetDate = prefillDate || state.selectedDate;
+        document.getElementById('schedule-start-date').value = targetDate;
+        document.getElementById('schedule-end-date').value = '';
+        document.getElementById('schedule-notes').value = '';
+        state.modalSelectedDays = [parseDateISO(targetDate).getDay()];
+        const defaultColorKeys = Object.keys(SCHEDULE_COLORS);
+        renderScheduleColorPicker(defaultColorKeys[state.schedules.length % defaultColorKeys.length]);
+        renderScheduleDaysPicker();
+        scheduleModal.classList.remove('hidden');
+        scheduleModal.classList.add('flex');
+        setTimeout(() => document.getElementById('schedule-title').focus(), 50);
+      }
+
+      function openEditScheduleModal(id) {
+        const sched = state.schedules.find(s => s.id === id);
+        if (!sched) return;
+        document.getElementById('schedule-modal-title').textContent = 'Edit Schedule';
+        document.getElementById('schedule-id').value = sched.id;
+        document.getElementById('schedule-title').value = sched.title;
+        document.getElementById('schedule-start-time').value = sched.startTime || '';
+        document.getElementById('schedule-end-time').value = sched.endTime || '';
+        document.getElementById('schedule-start-date').value = sched.startDate || state.selectedDate;
+        document.getElementById('schedule-end-date').value = sched.endDate || '';
+        document.getElementById('schedule-notes').value = sched.notes || '';
+        state.modalSelectedDays = Array.isArray(sched.days) ? [...sched.days] : [];
+        renderScheduleColorPicker(SCHEDULE_COLORS[sched.color] ? sched.color : 'coral');
+        renderScheduleDaysPicker();
+        scheduleModal.classList.remove('hidden');
+        scheduleModal.classList.add('flex');
+      }
+
+      function closeScheduleModal() {
+        scheduleModal.classList.add('hidden');
+        scheduleModal.classList.remove('flex');
+      }
+
+      function openDeleteModal(id, type = 'event') {
+        const item = type === 'schedule' ? state.schedules.find(s => s.id === id) : state.events.find(e => e.id === id);
+        if (!item) return;
+        state.pendingDeleteId = id;
+        state.pendingDeleteType = type;
+        document.getElementById('delete-modal-badge').textContent = type === 'schedule' ? 'Remove Schedule' : 'Remove Entry';
+        document.getElementById('delete-modal-heading').textContent = type === 'schedule' ? 'Delete this recurring schedule?' : 'Delete this schedule item?';
+        document.getElementById('delete-item-name').textContent = item.title;
+        deleteModal.classList.remove('hidden');
+        deleteModal.classList.add('flex');
+      }
+
+      function closeDeleteModal() {
+        state.pendingDeleteId = null;
+        state.pendingDeleteType = null;
+        deleteModal.classList.add('hidden');
+        deleteModal.classList.remove('flex');
+      }
+
+      function exportJSON() {
+        try {
+          const payload = { app: 'Calendar Planner Illustrated Desk Calendar', version: 3, exportedAt: new Date().toISOString(), events: state.events, stickers: state.stickers, schedules: state.schedules };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `calendar-planner-backup-${todayISO}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Backup file exported.');
+        } catch (err) {
+          showToast('Failed to export JSON backup.', 'error');
+        }
+      }
+
+      function importJSON(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            const importedEvents = Array.isArray(parsed) ? parsed : parsed.events;
+            if (Array.isArray(importedEvents)) {
+              const valid = importedEvents.filter(item => item && typeof item.title === 'string' && typeof item.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.date));
+              valid.forEach(item => {
+                const idx = state.events.findIndex(ev => ev.id === item.id);
+                if (idx !== -1) state.events[idx] = item;
+                else state.events.push({ ...item, id: item.id || generateId('evt') });
+              });
+              saveEvents();
+            }
+            if (parsed && parsed.stickers && typeof parsed.stickers === 'object') {
+              state.stickers = { ...state.stickers, ...parsed.stickers };
+              saveStickers();
+            }
+            if (parsed && Array.isArray(parsed.schedules)) {
+              parsed.schedules.filter(s => s && typeof s.title === 'string').forEach(s => {
+                const idx = state.schedules.findIndex(x => x.id === s.id);
+                if (idx !== -1) state.schedules[idx] = s;
+                else state.schedules.push({ ...s, id: s.id || generateId('sch') });
+              });
+              saveSchedules();
+            }
+            renderAll();
+            showToast('Backup imported successfully.');
+          } catch (err) {
+            showToast('Invalid JSON backup file.', 'error');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function bindEvents() {
+        let quoteIdx = 0;
+        document.getElementById('mascot-buddy').addEventListener('click', (e) => {
+          quoteIdx = (quoteIdx + 1) % MASCOT_QUOTES.length;
+          document.getElementById('mascot-speech').textContent = MASCOT_QUOTES[quoteIdx];
+          triggerStarBurst(e.clientX, e.clientY);
+        });
+
+        document.getElementById('btn-mobile-open-sheet').addEventListener('click', openMobileSheet);
+        document.getElementById('btn-close-mobile-sheet').addEventListener('click', closeMobileSheet);
+        document.getElementById('mobile-sidebar-backdrop').addEventListener('click', closeMobileSheet);
+        document.getElementById('btn-mobile-quick-add').addEventListener('click', () => {
+          if (state.mode === 'schedule') openAddScheduleModal();
+          else openAddModal();
+        });
+
+        window.addEventListener('resize', () => {
+          if (!isMobileViewport()) closeMobileSheet();
+          renderAll();
+        });
+
+        document.getElementById('btn-toggle-calendar-mode').addEventListener('click', () => {
+          state.mode = state.mode === 'desk' ? 'schedule' : 'desk';
+          renderAll();
+        });
+
+        document.getElementById('category-filter-bar').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-filter]');
+          if (!btn) return;
+          state.activeFilter = btn.dataset.filter;
+          renderAll();
+        });
+
+        document.getElementById('btn-clear-sticker').addEventListener('click', () => {
+          if (state.stickers[state.selectedDate]) {
+            delete state.stickers[state.selectedDate];
+            saveStickers();
+            renderCalendarGrid();
+            renderStickerPicker();
+            showToast('Status stamp cleared.');
+          }
+        });
+
+        document.getElementById('btn-prev-month').addEventListener('click', () => {
+          if (state.mode === 'schedule') {
+            const d = parseDateISO(state.selectedDate);
+            d.setDate(d.getDate() - 7);
+            state.selectedDate = formatDateISO(d);
+            state.currentYear = d.getFullYear();
+            state.currentMonth = d.getMonth();
+            renderAll();
+          } else {
+            state.currentMonth--;
+            if (state.currentMonth < 0) { state.currentMonth = 11; state.currentYear--; }
+            renderCalendarGrid();
+          }
+        });
+
+        document.getElementById('btn-next-month').addEventListener('click', () => {
+          if (state.mode === 'schedule') {
+            const d = parseDateISO(state.selectedDate);
+            d.setDate(d.getDate() + 7);
+            state.selectedDate = formatDateISO(d);
+            state.currentYear = d.getFullYear();
+            state.currentMonth = d.getMonth();
+            renderAll();
+          } else {
+            state.currentMonth++;
+            if (state.currentMonth > 11) { state.currentMonth = 0; state.currentYear++; }
+            renderCalendarGrid();
+          }
+        });
+
+        document.getElementById('btn-today').addEventListener('click', () => {
+          const now = new Date();
+          state.currentYear = now.getFullYear();
+          state.currentMonth = now.getMonth();
+          state.selectedDate = formatDateISO(now);
+          renderAll();
+        });
+
+        document.getElementById('btn-theme').addEventListener('click', () => {
+          applyTheme(!document.documentElement.classList.contains('dark'));
+        });
+
+        document.getElementById('btn-export').addEventListener('click', exportJSON);
+        const fileInput = document.getElementById('file-import');
+        document.getElementById('btn-import').addEventListener('click', () => { fileInput.value = ''; fileInput.click(); });
+        fileInput.addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) importJSON(e.target.files[0]); });
+
+        document.getElementById('btn-open-add-modal').addEventListener('click', openAddModal);
+        document.getElementById('btn-close-modal').addEventListener('click', closeEventModal);
+        document.getElementById('btn-cancel-modal').addEventListener('click', closeEventModal);
+        eventModal.addEventListener('click', (e) => { if (e.target === eventModal) closeEventModal(); });
+
+        eventForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = document.getElementById('event-id').value;
+          const date = document.getElementById('event-date').value;
+          const title = document.getElementById('event-title').value.trim();
+          const time = document.getElementById('event-time').value;
+          const category = document.getElementById('event-category').value;
+          const notes = document.getElementById('event-notes').value.trim();
+          const completed = document.getElementById('event-completed').checked;
+          if (!title || !date) return;
+
+          if (id) {
+            const idx = state.events.findIndex(item => item.id === id);
+            if (idx !== -1) state.events[idx] = { ...state.events[idx], date, title, time, category, notes, completed };
+            showToast('Calendar entry updated.');
+          } else {
+            state.events.push({ id: generateId('evt'), date, title, time, category, notes, completed });
+            showToast('Entry added to calendar.');
+          }
+
+          state.selectedDate = date;
+          const dObj = parseDateISO(date);
+          state.currentYear = dObj.getFullYear();
+          state.currentMonth = dObj.getMonth();
+          saveEvents();
+          closeEventModal();
+          renderAll();
+        });
+
+        document.getElementById('btn-open-add-schedule').addEventListener('click', () => openAddScheduleModal());
+        document.getElementById('btn-top-add-schedule').addEventListener('click', () => openAddScheduleModal());
+        document.getElementById('btn-close-schedule-modal').addEventListener('click', closeScheduleModal);
+        document.getElementById('btn-cancel-schedule-modal').addEventListener('click', closeScheduleModal);
+        scheduleModal.addEventListener('click', (e) => { if (e.target === scheduleModal) closeScheduleModal(); });
+
+        document.getElementById('btn-days-weekdays').addEventListener('click', () => { state.modalSelectedDays = [1, 2, 3, 4, 5]; renderScheduleDaysPicker(); });
+        document.getElementById('btn-days-all').addEventListener('click', () => { state.modalSelectedDays = [0, 1, 2, 3, 4, 5, 6]; renderScheduleDaysPicker(); });
+        document.getElementById('btn-days-clear').addEventListener('click', () => { state.modalSelectedDays = []; renderScheduleDaysPicker(); });
+
+        scheduleForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const id = document.getElementById('schedule-id').value;
+          const title = document.getElementById('schedule-title').value.trim();
+          const color = document.getElementById('schedule-color').value || 'coral';
+          const startTime = document.getElementById('schedule-start-time').value;
+          const endTime = document.getElementById('schedule-end-time').value;
+          const startDate = document.getElementById('schedule-start-date').value;
+          const endDate = document.getElementById('schedule-end-date').value;
+          const notes = document.getElementById('schedule-notes').value.trim();
+          if (!title || !startDate) return;
+          if (endDate && endDate < startDate) { showToast('End date cannot be before start date.', 'error'); return; }
+          if (startTime && endTime && endTime <= startTime) { showToast('End time must be after start time.', 'error'); return; }
+
+          if (id) {
+            const idx = state.schedules.findIndex(s => s.id === id);
+            if (idx !== -1) state.schedules[idx] = { ...state.schedules[idx], title, color, startTime, endTime, startDate, endDate, days: [...state.modalSelectedDays], notes };
+            showToast('Schedule updated.');
+          } else {
+            state.schedules.push({ id: generateId('sch'), title, color, startTime, endTime, startDate, endDate, days: [...state.modalSelectedDays], notes, visible: true });
+            showToast('Schedule added.');
+          }
+          saveSchedules();
+          closeScheduleModal();
+          renderAll();
+        });
+
+        document.getElementById('day-items-list').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const { action, id } = btn.dataset;
+          if (action === 'toggle') {
+            const evt = state.events.find(item => item.id === id);
+            if (evt) {
+              evt.completed = !evt.completed;
+              if (evt.completed) {
+                const rect = btn.getBoundingClientRect();
+                triggerStarBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                showToast('Task marked complete.');
+              }
+              saveEvents();
+              renderAll();
+            }
+          } else if (action === 'edit') openEditModal(id);
+          else if (action === 'delete') openDeleteModal(id, 'event');
+        });
+
+        document.getElementById('schedule-sidebar').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-sched-action]');
+          if (!btn) return;
+          const action = btn.dataset.schedAction;
+          const id = btn.dataset.id;
+          if (action === 'toggle-vis') {
+            const sched = state.schedules.find(s => s.id === id);
+            if (sched) { sched.visible = sched.visible === false; saveSchedules(); renderAll(); }
+          } else if (action === 'edit') openEditScheduleModal(id);
+          else if (action === 'delete') openDeleteModal(id, 'schedule');
+        });
+
+        document.getElementById('btn-cancel-delete').addEventListener('click', closeDeleteModal);
+        deleteModal.addEventListener('click', (e) => { if (e.target === deleteModal) closeDeleteModal(); });
+        document.getElementById('btn-confirm-delete').addEventListener('click', () => {
+          if (state.pendingDeleteId) {
+            if (state.pendingDeleteType === 'schedule') {
+              state.schedules = state.schedules.filter(s => s.id !== state.pendingDeleteId);
+              saveSchedules();
+              showToast('Schedule removed.');
+            } else {
+              state.events = state.events.filter(item => item.id !== state.pendingDeleteId);
+              saveEvents();
+              showToast('Entry removed.');
+            }
+            renderAll();
+          }
+          closeDeleteModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (!eventModal.classList.contains('hidden')) closeEventModal();
+            if (!scheduleModal.classList.contains('hidden')) closeScheduleModal();
+            if (!deleteModal.classList.contains('hidden')) closeDeleteModal();
+            closeMobileSheet();
+          }
+        });
+      }
+
+      initTheme();
+      loadData();
+      bindEvents();
+      renderAll();
+
+      // Generate a 180x180 PNG apple-touch-icon from the exact LocalPlan SVG logo for iOS Safari "Add to Home Screen"
+      (function setIOSHomeScreenIcon() {
+        const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+          <rect width="64" height="64" rx="14" fill="#FDE047"/>
+          <rect x="7" y="12" width="48" height="45" rx="10" fill="#FFFFFF" stroke="#1E1B18" stroke-width="3"/>
+          <path d="M7 22C7 16.4772 11.4772 12 17 12H45C50.5228 12 55 16.4772 55 22V26H7V22Z" fill="#FF6B6B" stroke="#1E1B18" stroke-width="3"/>
+          <rect x="17" y="6" width="5.5" height="11" rx="2.75" fill="#7DD3FC" stroke="#1E1B18" stroke-width="2.5"/>
+          <rect x="40.5" y="6" width="5.5" height="11" rx="2.75" fill="#7DD3FC" stroke="#1E1B18" stroke-width="2.5"/>
+          <line x1="15" y1="34" x2="25" y2="34" stroke="#1E1B18" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="15" y1="42" x2="22" y2="42" stroke="#1E1B18" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="15" y1="49" x2="26" y2="49" stroke="#1E1B18" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="42" cy="43" r="11.5" fill="#86EFAC" stroke="#1E1B18" stroke-width="2.8"/>
+          <path d="M37 43.2L40.4 46.6L47.5 39.2" stroke="#1E1B18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>`;
+
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 180;
+          canvas.height = 180;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, 180, 180);
+
+          let link = document.querySelector('link[rel="apple-touch-icon"]');
+          if (!link) {
+            link = document.createElement('link');
+            link.rel = 'apple-touch-icon';
+            document.head.appendChild(link);
+          }
+          link.href = canvas.toDataURL('image/png');
+      };
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+    })();
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
